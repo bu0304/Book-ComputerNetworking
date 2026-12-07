@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 500" width="720" height="500" font-family="sans-serif" font-size="13">
+  <defs>
+    <g id="server">
+      <rect x="-18" y="0" width="36" height="56" rx="3" fill="#d0d7de" stroke="#57606a" stroke-width="1.5"/>
+      <g stroke="#57606a" stroke-width="1.5"><line x1="-11" y1="12" x2="11" y2="12"/><line x1="-11" y1="20" x2="11" y2="20"/></g>
+      <circle cx="0" cy="44" r="3" fill="#57606a"/>
+    </g>
+    <g id="router">
+      <ellipse rx="24" ry="13" fill="#d0d7de" stroke="#57606a" stroke-width="1.5"/>
+      <g stroke="#57606a" stroke-width="2"><line x1="-9" y1="-5" x2="9" y2="5"/><line x1="-9" y1="5" x2="9" y2="-5"/></g>
+    </g>
+    <g id="client">
+      <rect x="-25" y="0" width="50" height="36" rx="2" fill="#d0d7de" stroke="#57606a" stroke-width="1.5"/>
+      <rect x="-6" y="36" width="12" height="7" fill="#d0d7de" stroke="#57606a" stroke-width="1.5"/>
+      <rect x="-17" y="43" width="34" height="5" rx="1" fill="#d0d7de" stroke="#57606a" stroke-width="1.5"/>
+    </g>
+  </defs>
+
+  <!-- 網路核心（兩邊共用的底色） -->
+  <g fill="#8b949e" fill-opacity="0.15" stroke="#8b949e" stroke-opacity="0.5" stroke-width="1.2">
+    <rect x="30" y="130" width="140" height="220" rx="24"/>
+    <rect x="250" y="130" width="440" height="220" rx="24"/>
+  </g>
+  <g fill="#8b949e" font-size="12">
+    <text x="40" y="250">網路核心</text>
+    <text x="262" y="250">網路核心</text>
+  </g>
+
+  <!-- ===== a. 一對一 ===== -->
+  <text x="100" y="28" text-anchor="middle" fill="#8b949e">伺服器</text>
+  <g stroke="#8b949e" stroke-width="3">
+    <line x1="100" y1="96" x2="100" y2="137"/>
+    <line x1="100" y1="343" x2="100" y2="384"/>
+    <line x1="100" y1="163" x2="100" y2="210"/>
+    <line x1="100" y1="270" x2="100" y2="317"/>
+  </g>
+  <line x1="100" y1="214" x2="100" y2="266" stroke="#8b949e" stroke-width="3" stroke-dasharray="3,6"/>
+  <g fill="#8b949e" font-weight="bold" text-anchor="end">
+    <text x="90" y="122">R<tspan baseline-shift="sub" font-size="10">s</tspan></text>
+    <text x="90" y="368">R<tspan baseline-shift="sub" font-size="10">c</tspan></text>
+  </g>
+  <use href="#server" x="100" y="40"/>
+  <use href="#router" x="100" y="150"/>
+  <use href="#router" x="100" y="330"/>
+  <use href="#client" x="100" y="384"/>
+  <text x="100" y="452" text-anchor="middle" fill="#8b949e">用戶端</text>
+  <text x="14" y="452" fill="#8b949e" font-weight="bold">a.</text>
+  <text x="100" y="484" text-anchor="middle" fill="#1f9cf0" font-weight="bold">產出率 = min{R<tspan baseline-shift="sub" font-size="10">s</tspan>, R<tspan baseline-shift="sub" font-size="10">c</tspan>}</text>
+
+  <!-- ===== b. 10 對連線共用一條瓶頸 ===== -->
+  <text x="465" y="28" text-anchor="middle" fill="#8b949e">10 台伺服器</text>
+  <!-- 伺服器到路由器（Rs） -->
+  <g stroke="#8b949e" stroke-width="3">
+    <line x1="290" y1="96" x2="290" y2="137"/>
+    <line x1="400" y1="96" x2="400" y2="137"/>
+    <line x1="640" y1="96" x2="640" y2="137"/>
+    <line x1="290" y1="343" x2="290" y2="384"/>
+    <line x1="400" y1="343" x2="400" y2="384"/>
+    <line x1="640" y1="343" x2="640" y2="384"/>
+  </g>
+  <g fill="#8b949e" font-weight="bold" text-anchor="end">
+    <text x="280" y="122">R<tspan baseline-shift="sub" font-size="10">s</tspan></text>
+    <text x="280" y="368">R<tspan baseline-shift="sub" font-size="10">c</tspan></text>
+  </g>
+  <!-- 核心裡匯流到瓶頸、再分開 -->
+  <g stroke="#8b949e" stroke-width="3" fill="none">
+    <path d="M290,163 C290,192 456,180 458,205"/>
+    <path d="M400,163 C400,190 464,184 465,205"/>
+    <path d="M640,163 C640,195 474,180 472,205"/>
+    <path d="M458,277 C456,302 290,290 290,317"/>
+    <path d="M465,277 C464,300 400,296 400,317"/>
+    <path d="M472,277 C474,302 640,290 640,317"/>
+  </g>
+  <!-- 瓶頸連結 -->
+  <rect x="448" y="203" width="34" height="76" rx="6" fill="#1f9cf0" stroke="#0b3d91" stroke-width="1.5"/>
+  <ellipse cx="465" cy="205" rx="17" ry="5" fill="#9ecbff" stroke="#0b3d91" stroke-width="1.2"/>
+  <line x1="484" y1="240" x2="500" y2="240" stroke="#1f9cf0" stroke-width="1.5"/>
+  <g fill="#1f9cf0" font-weight="bold">
+    <text x="506" y="236">容量為 R 的</text>
+    <text x="506" y="254">瓶頸連結</text>
+  </g>
+
+  <use href="#server" x="290" y="40"/>
+  <use href="#server" x="400" y="40"/>
+  <use href="#server" x="640" y="40"/>
+  <g fill="#8b949e"><circle cx="505" cy="68" r="3"/><circle cx="520" cy="68" r="3"/><circle cx="535" cy="68" r="3"/></g>
+  <use href="#router" x="290" y="150"/>
+  <use href="#router" x="400" y="150"/>
+  <use href="#router" x="640" y="150"/>
+  <use href="#router" x="290" y="330"/>
+  <use href="#router" x="400" y="330"/>
+  <use href="#router" x="640" y="330"/>
+  <use href="#client" x="290" y="384"/>
+  <use href="#client" x="400" y="384"/>
+  <use href="#client" x="640" y="384"/>
+  <g fill="#8b949e"><circle cx="505" cy="404" r="3"/><circle cx="520" cy="404" r="3"/><circle cx="535" cy="404" r="3"/></g>
+  <text x="465" y="452" text-anchor="middle" fill="#8b949e">10 台用戶端</text>
+  <text x="234" y="452" fill="#8b949e" font-weight="bold">b.</text>
+  <text x="465" y="484" text-anchor="middle" fill="#1f9cf0" font-weight="bold">每對連線的產出率 = min{R<tspan baseline-shift="sub" font-size="10">s</tspan>, R<tspan baseline-shift="sub" font-size="10">c</tspan>, R / 10}</text>
+</svg>

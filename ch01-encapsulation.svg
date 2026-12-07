@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 40 940 300" width="940" height="300" font-family="sans-serif" font-size="13">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f9cf0"/></marker></defs>
+<text x="245.0" y="70" text-anchor="middle" fill="#8b949e" font-weight="bold">來源端</text>
+<rect x="200" y="90" width="90" height="28" fill="#d0d7de" stroke="#57606a" stroke-width="1.5"/>
+<text x="245.0" y="109" text-anchor="middle" fill="#24292f">應用</text>
+<rect x="200" y="118" width="90" height="28" fill="#d0d7de" stroke="#57606a" stroke-width="1.5"/>
+<text x="245.0" y="137" text-anchor="middle" fill="#24292f">傳輸</text>
+<rect x="200" y="146" width="90" height="28" fill="#d0d7de" stroke="#57606a" stroke-width="1.5"/>
+<text x="245.0" y="165" text-anchor="middle" fill="#24292f">網路</text>
+<rect x="200" y="174" width="90" height="28" fill="#d0d7de" stroke="#57606a" stroke-width="1.5"/>
+<text x="245.0" y="193" text-anchor="middle" fill="#24292f">連結</text>
+<rect x="200" y="202" width="90" height="28" fill="#d0d7de" stroke="#57606a" stroke-width="1.5"/>
+<text x="245.0" y="221" text-anchor="middle" fill="#24292f">實體</text>
+<text x="395.0" y="70" text-anchor="middle" fill="#8b949e" font-weight="bold">連結層交換器</text>
+<rect x="350" y="174" width="90" height="28" fill="#d0d7de" stroke="#57606a" stroke-width="1.5"/>
+<text x="395.0" y="193" text-anchor="middle" fill="#24292f">連結</text>
+<rect x="350" y="202" width="90" height="28" fill="#d0d7de" stroke="#57606a" stroke-width="1.5"/>
+<text x="395.0" y="221" text-anchor="middle" fill="#24292f">實體</text>
+<text x="545.0" y="70" text-anchor="middle" fill="#8b949e" font-weight="bold">路由器</text>
+<rect x="500" y="146" width="90" height="28" fill="#d0d7de" stroke="#57606a" stroke-width="1.5"/>
+<text x="545.0" y="165" text-anchor="middle" fill="#24292f">網路</text>
+<rect x="500" y="174" width="90" height="28" fill="#d0d7de" stroke="#57606a" stroke-width="1.5"/>
+<text x="545.0" y="193" text-anchor="middle" fill="#24292f">連結</text>
+<rect x="500" y="202" width="90" height="28" fill="#d0d7de" stroke="#57606a" stroke-width="1.5"/>
+<text x="545.0" y="221" text-anchor="middle" fill="#24292f">實體</text>
+<text x="695.0" y="70" text-anchor="middle" fill="#8b949e" font-weight="bold">目的地</text>
+<rect x="650" y="90" width="90" height="28" fill="#d0d7de" stroke="#57606a" stroke-width="1.5"/>
+<text x="695.0" y="109" text-anchor="middle" fill="#24292f">應用</text>
+<rect x="650" y="118" width="90" height="28" fill="#d0d7de" stroke="#57606a" stroke-width="1.5"/>
+<text x="695.0" y="137" text-anchor="middle" fill="#24292f">傳輸</text>
+<rect x="650" y="146" width="90" height="28" fill="#d0d7de" stroke="#57606a" stroke-width="1.5"/>
+<text x="695.0" y="165" text-anchor="middle" fill="#24292f">網路</text>
+<rect x="650" y="174" width="90" height="28" fill="#d0d7de" stroke="#57606a" stroke-width="1.5"/>
+<text x="695.0" y="193" text-anchor="middle" fill="#24292f">連結</text>
+<rect x="650" y="202" width="90" height="28" fill="#d0d7de" stroke="#57606a" stroke-width="1.5"/>
+<text x="695.0" y="221" text-anchor="middle" fill="#24292f">實體</text>
+<path d="M280,84 V246 H360 V177 H430 V246 H510 V149 H580 V246 H660 V86" fill="none" stroke="#1f9cf0" stroke-width="4" stroke-linejoin="round" opacity="0.85" marker-end="url(#arrow)"/>
+<rect x="156" y="93.0" width="32" height="22" rx="2" fill="#d0d7de" stroke="#57606a" stroke-width="1"/>
+<text x="172.0" y="109.0" text-anchor="middle" fill="#24292f" font-weight="bold" font-size="12">M</text>
+<text x="150" y="109.0" text-anchor="end" fill="#8b949e" font-size="12">訊息</text>
+<rect x="752" y="93.0" width="32" height="22" rx="2" fill="#d0d7de" stroke="#57606a" stroke-width="1"/>
+<text x="768.0" y="109.0" text-anchor="middle" fill="#24292f" font-weight="bold" font-size="12">M</text>
+<text x="790" y="109.0" fill="#8b949e" font-size="12">訊息</text>
+<rect x="122" y="121.0" width="32" height="22" rx="2" fill="#9ecbff" stroke="#57606a" stroke-width="1"/>
+<text x="138.0" y="137.0" text-anchor="middle" fill="#24292f" font-weight="bold" font-size="12">H<tspan baseline-shift="sub" font-size="9">t</tspan></text>
+<rect x="156" y="121.0" width="32" height="22" rx="2" fill="#d0d7de" stroke="#57606a" stroke-width="1"/>
+<text x="172.0" y="137.0" text-anchor="middle" fill="#24292f" font-weight="bold" font-size="12">M</text>
+<text x="116" y="137.0" text-anchor="end" fill="#8b949e" font-size="12">區段</text>
+<rect x="752" y="121.0" width="32" height="22" rx="2" fill="#9ecbff" stroke="#57606a" stroke-width="1"/>
+<text x="768.0" y="137.0" text-anchor="middle" fill="#24292f" font-weight="bold" font-size="12">H<tspan baseline-shift="sub" font-size="9">t</tspan></text>
+<rect x="786" y="121.0" width="32" height="22" rx="2" fill="#d0d7de" stroke="#57606a" stroke-width="1"/>
+<text x="802.0" y="137.0" text-anchor="middle" fill="#24292f" font-weight="bold" font-size="12">M</text>
+<text x="824" y="137.0" fill="#8b949e" font-size="12">區段</text>
+<rect x="88" y="149.0" width="32" height="22" rx="2" fill="#f0a35e" stroke="#57606a" stroke-width="1"/>
+<text x="104.0" y="165.0" text-anchor="middle" fill="#24292f" font-weight="bold" font-size="12">H<tspan baseline-shift="sub" font-size="9">n</tspan></text>
+<rect x="122" y="149.0" width="32" height="22" rx="2" fill="#9ecbff" stroke="#57606a" stroke-width="1"/>
+<text x="138.0" y="165.0" text-anchor="middle" fill="#24292f" font-weight="bold" font-size="12">H<tspan baseline-shift="sub" font-size="9">t</tspan></text>
+<rect x="156" y="149.0" width="32" height="22" rx="2" fill="#d0d7de" stroke="#57606a" stroke-width="1"/>
+<text x="172.0" y="165.0" text-anchor="middle" fill="#24292f" font-weight="bold" font-size="12">M</text>
+<text x="82" y="165.0" text-anchor="end" fill="#8b949e" font-size="12">資料包</text>
+<rect x="752" y="149.0" width="32" height="22" rx="2" fill="#f0a35e" stroke="#57606a" stroke-width="1"/>
+<text x="768.0" y="165.0" text-anchor="middle" fill="#24292f" font-weight="bold" font-size="12">H<tspan baseline-shift="sub" font-size="9">n</tspan></text>
+<rect x="786" y="149.0" width="32" height="22" rx="2" fill="#9ecbff" stroke="#57606a" stroke-width="1"/>
+<text x="802.0" y="165.0" text-anchor="middle" fill="#24292f" font-weight="bold" font-size="12">H<tspan baseline-shift="sub" font-size="9">t</tspan></text>
+<rect x="820" y="149.0" width="32" height="22" rx="2" fill="#d0d7de" stroke="#57606a" stroke-width="1"/>
+<text x="836.0" y="165.0" text-anchor="middle" fill="#24292f" font-weight="bold" font-size="12">M</text>
+<text x="858" y="165.0" fill="#8b949e" font-size="12">資料包</text>
+<rect x="54" y="177.0" width="32" height="22" rx="2" fill="#6e7781" stroke="#57606a" stroke-width="1"/>
+<text x="70.0" y="193.0" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="12">H<tspan baseline-shift="sub" font-size="9">l</tspan></text>
+<rect x="88" y="177.0" width="32" height="22" rx="2" fill="#f0a35e" stroke="#57606a" stroke-width="1"/>
+<text x="104.0" y="193.0" text-anchor="middle" fill="#24292f" font-weight="bold" font-size="12">H<tspan baseline-shift="sub" font-size="9">n</tspan></text>
+<rect x="122" y="177.0" width="32" height="22" rx="2" fill="#9ecbff" stroke="#57606a" stroke-width="1"/>
+<text x="138.0" y="193.0" text-anchor="middle" fill="#24292f" font-weight="bold" font-size="12">H<tspan baseline-shift="sub" font-size="9">t</tspan></text>
+<rect x="156" y="177.0" width="32" height="22" rx="2" fill="#d0d7de" stroke="#57606a" stroke-width="1"/>
+<text x="172.0" y="193.0" text-anchor="middle" fill="#24292f" font-weight="bold" font-size="12">M</text>
+<text x="48" y="193.0" text-anchor="end" fill="#8b949e" font-size="12">訊框</text>
+<rect x="752" y="177.0" width="32" height="22" rx="2" fill="#6e7781" stroke="#57606a" stroke-width="1"/>
+<text x="768.0" y="193.0" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="12">H<tspan baseline-shift="sub" font-size="9">l</tspan></text>
+<rect x="786" y="177.0" width="32" height="22" rx="2" fill="#f0a35e" stroke="#57606a" stroke-width="1"/>
+<text x="802.0" y="193.0" text-anchor="middle" fill="#24292f" font-weight="bold" font-size="12">H<tspan baseline-shift="sub" font-size="9">n</tspan></text>
+<rect x="820" y="177.0" width="32" height="22" rx="2" fill="#9ecbff" stroke="#57606a" stroke-width="1"/>
+<text x="836.0" y="193.0" text-anchor="middle" fill="#24292f" font-weight="bold" font-size="12">H<tspan baseline-shift="sub" font-size="9">t</tspan></text>
+<rect x="854" y="177.0" width="32" height="22" rx="2" fill="#d0d7de" stroke="#57606a" stroke-width="1"/>
+<text x="870.0" y="193.0" text-anchor="middle" fill="#24292f" font-weight="bold" font-size="12">M</text>
+<text x="892" y="193.0" fill="#8b949e" font-size="12">訊框</text>
+<g fill="#8b949e" font-size="12" text-anchor="middle">
+<text x="395.0" y="274">只看 H<tspan baseline-shift="sub" font-size="9">l</tspan></text>
+<text x="545.0" y="274">看 H<tspan baseline-shift="sub" font-size="9">n</tspan> 決定往哪送，</text>
+<text x="545.0" y="290">再換上新的 H<tspan baseline-shift="sub" font-size="9">l</tspan></text>
+</g>
+<text x="470.0" y="326" text-anchor="middle" fill="#1f9cf0" font-weight="bold">往下：每一層加上自己的標頭（封裝）　　往上：每一層拆掉自己的標頭</text>
+</svg>
