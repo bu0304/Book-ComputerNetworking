@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 465" width="660" height="465" font-family="sans-serif" font-size="13">
+  <defs>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8b949e"/></marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f9cf0"/></marker>
+  </defs>
+
+  <!-- 客戶端 -->
+  <g fill="#d0d7de" stroke="#57606a" stroke-width="1.5">
+    <rect x="175" y="24" width="50" height="34" rx="2"/>
+    <rect x="194" y="58" width="12" height="6"/>
+    <rect x="183" y="64" width="34" height="5" rx="1"/>
+  </g>
+  <text x="200" y="88" text-anchor="middle" fill="#8b949e" font-weight="bold">客戶端</text>
+
+  <!-- 伺服端 -->
+  <rect x="462" y="16" width="36" height="54" rx="3" fill="#d0d7de" stroke="#57606a" stroke-width="1.5"/>
+  <g stroke="#57606a" stroke-width="1.5"><line x1="469" y1="28" x2="491" y2="28"/><line x1="469" y1="36" x2="491" y2="36"/></g>
+  <circle cx="480" cy="58" r="3" fill="#57606a"/>
+  <text x="480" y="88" text-anchor="middle" fill="#8b949e" font-weight="bold">伺服端</text>
+
+  <!-- 時間軸 -->
+  <g stroke="#8b949e" stroke-width="1.5" stroke-dasharray="3,4" marker-end="url(#ag)">
+    <line x1="200" y1="98" x2="200" y2="410"/>
+    <line x1="480" y1="98" x2="480" y2="410"/>
+  </g>
+  <g fill="#8b949e" font-size="12" text-anchor="middle">
+    <text x="200" y="428">時間</text><text x="480" y="428">時間</text>
+  </g>
+
+  <!-- 握手前兩步 -->
+  <line x1="200" y1="110" x2="478" y2="169" stroke="#8b949e" stroke-width="2" marker-end="url(#ag)"/>
+  <line x1="480" y1="170" x2="202" y2="229" stroke="#8b949e" stroke-width="2" marker-end="url(#ag)"/>
+  <text x="340" y="131" text-anchor="middle" fill="#8b949e" transform="rotate(12.1 340 131)">SYN：要求建立 TCP 連線</text>
+  <text x="340" y="191" text-anchor="middle" fill="#8b949e" transform="rotate(-12.1 340 191)">SYN-ACK：伺服端同意</text>
+
+  <!-- HTTP 請求（附帶握手第三步） -->
+  <line x1="200" y1="230" x2="478" y2="289" stroke="#1f9cf0" stroke-width="2.5" marker-end="url(#ab)"/>
+  <text x="340" y="251" text-anchor="middle" fill="#1f9cf0" font-weight="bold" transform="rotate(12.1 340 251)">HTTP 請求（順便帶上 ACK）</text>
+
+  <!-- HTTP 回應：整份檔案 -->
+  <polygon points="480,290 480,320 200,380 200,350" fill="#1f9cf0" fill-opacity="0.85" stroke="#0b3d91" stroke-width="1"/>
+  <text x="340" y="339" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="12" transform="rotate(-12.1 340 339)">HTTP 回應（整份 HTML 檔案）</text>
+
+  <!-- 客戶端左側的時間刻度 -->
+  <g stroke="#8b949e" stroke-width="1.5" fill="none">
+    <path d="M188,110 h-8 v120 h8"/>
+    <path d="M188,232 h-8 v116 h8"/>
+    <path d="M188,350 h-8 v30 h8"/>
+  </g>
+  <g fill="#8b949e" text-anchor="end">
+    <text x="172" y="175" font-weight="bold">1 RTT</text>
+    <text x="172" y="160" font-size="11">建立 TCP 連線</text>
+    <text x="172" y="295" font-weight="bold">1 RTT</text>
+    <text x="172" y="280" font-size="11">送出請求、等第一個位元</text>
+    <text x="172" y="369" font-weight="bold">傳輸時間</text>
+  </g>
+
+  <!-- 伺服端右側：推上連結的時間 -->
+  <path d="M492,290 h8 v30 h-8" stroke="#8b949e" stroke-width="1.5" fill="none"/>
+  <text x="508" y="302" fill="#8b949e" font-size="12">把檔案推上連結</text>
+  <text x="508" y="318" fill="#8b949e" font-size="12">（L / R）</text>
+
+  <text x="330" y="455" text-anchor="middle" fill="#1f9cf0" font-weight="bold" font-size="15">總時間 ≈ 2 RTT ＋ 傳輸檔案的時間</text>
+</svg>

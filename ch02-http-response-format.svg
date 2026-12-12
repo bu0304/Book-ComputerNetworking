@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 370" width="880" height="370" font-family="sans-serif" font-size="13">
+  <!-- 欄標題 -->
+  <text x="339" y="28" text-anchor="middle" fill="#8b949e" font-weight="bold">一般格式</text>
+  <text x="730" y="28" text-anchor="middle" fill="#8b949e" font-weight="bold">實際範例（回應上一張的 POST）</text>
+  <line x1="586" y1="40" x2="586" y2="318" stroke="#8b949e" stroke-opacity="0.5" stroke-dasharray="4,4"/>
+
+  <!-- 一般欄位 -->
+  <g fill="#d0d7de" stroke="#57606a" stroke-width="1.2">
+    <rect x="110" y="50" width="90" height="34"/>
+    <rect x="232" y="50" width="120" height="34"/>
+    <rect x="384" y="50" width="120" height="34"/>
+    <rect x="110" y="96" width="150" height="34"/>
+    <rect x="292" y="96" width="120" height="34"/>
+    <rect x="110" y="162" width="150" height="34"/>
+    <rect x="292" y="162" width="120" height="34"/>
+    <rect x="110" y="254" width="458" height="60" fill-opacity="0.5"/>
+  </g>
+  <!-- 分隔符號：空格、歸位、換行 -->
+  <g fill="#9ecbff" stroke="#3b6ea8" stroke-width="1.2">
+    <rect x="200" y="50" width="32" height="34"/><rect x="352" y="50" width="32" height="34"/>
+    <rect x="504" y="50" width="32" height="34"/><rect x="536" y="50" width="32" height="34"/>
+    <rect x="260" y="96" width="32" height="34"/><rect x="412" y="96" width="32" height="34"/><rect x="444" y="96" width="32" height="34"/>
+    <rect x="260" y="162" width="32" height="34"/><rect x="412" y="162" width="32" height="34"/><rect x="444" y="162" width="32" height="34"/>
+    <rect x="110" y="208" width="32" height="34"/><rect x="142" y="208" width="32" height="34"/>
+  </g>
+  <g fill="#24292f" text-anchor="middle">
+    <text x="155" y="72">版本</text><text x="292" y="72">狀態碼</text><text x="444" y="72">用語</text>
+    <text x="185" y="118">標頭欄位名稱:</text><text x="352" y="118">數值</text>
+    <text x="185" y="184">標頭欄位名稱:</text><text x="352" y="184">數值</text>
+    <text x="339" y="289">資料主體（entity body）</text>
+  </g>
+  <g fill="#24292f" text-anchor="middle" font-size="12">
+    <text x="216" y="72">sp</text><text x="368" y="72">sp</text><text x="520" y="72">cr</text><text x="552" y="72">lf</text>
+    <text x="276" y="118">sp</text><text x="428" y="118">cr</text><text x="460" y="118">lf</text>
+    <text x="276" y="184">sp</text><text x="428" y="184">cr</text><text x="460" y="184">lf</text>
+    <text x="126" y="230">cr</text><text x="158" y="230">lf</text>
+  </g>
+  <text x="185" y="153" text-anchor="middle" fill="#8b949e" font-size="16">⋮</text>
+
+  <!-- 左側標籤 -->
+  <path d="M106,98 h-6 v96 h6" stroke="#8b949e" stroke-width="1.5" fill="none"/>
+  <g fill="#8b949e" text-anchor="end" font-weight="bold">
+    <text x="98" y="72">狀態行</text>
+    <text x="94" y="151">標頭行</text>
+    <text x="98" y="230">空白行</text>
+    <text x="98" y="289">資料主體</text>
+  </g>
+
+  <!-- 實際範例 -->
+  <g fill="#1f9cf0" font-family="Consolas, Menlo, monospace" font-size="13">
+    <text x="602" y="72">HTTP/1.1 <tspan font-weight="bold">201 Created</tspan></text>
+    <text x="602" y="118">Location: /api/notes/42</text>
+    <text x="602" y="151">Content-Type: application/json</text>
+    <text x="602" y="184">Content-Length: 21</text>
+    <text x="602" y="289">{"id":42,"chapter":2}</text>
+  </g>
+  <text x="602" y="230" fill="#8b949e" font-size="12">（這一行什麼都沒有，代表標頭結束）</text>
+
+  <!-- 說明 -->
+  <text x="20" y="346" fill="#8b949e" font-size="12">sp = 空格　cr lf = 歸位＋換行　狀態碼給程式看、用語給人看；回應的資料主體就是被請求的物件，例如 HTML 檔或 JSON</text>
+</svg>

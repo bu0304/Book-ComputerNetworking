@@ -9,6 +9,10 @@
   - [2.1.6 本書所涵蓋的網路應用](#216-本書所涵蓋的網路應用)
 - [2.2 資訊網和 HTTP](#22-資訊網和-http)
   - [2.2.1 HTTP 的概觀](#221-http-的概觀)
+  - [2.2.2 非持續性與持續性連線](#222-非持續性與持續性連線)
+  - [2.2.3 HTTP 的訊息格式](#223-http-的訊息格式)
+  - [2.2.4 使用者與伺服器的互動 : Cookie](#224-使用者與伺服器的互動--cookie)
+  - [2.2.5 網頁快取](#225-網頁快取)
 
 ## 2.1 網路應用的原理
 
@@ -144,3 +148,208 @@ TLS 服務模型:
 ### 2.2.1 HTTP 的概觀
 
 超文件傳輸協定(HyperText Transfer Protocol, HTTP)
+
+- 資訊網的應用層協定
+- 定義了客戶端程式和伺服端程式如何交換訊息，以及它的格式。
+
+網頁(Web page) (也稱為文件)
+
+- 網頁由許多物件(object) 所構成。
+- 大多數網頁都由基礎的 HTML 檔案(base HTML file)和數個參考物件所構成。例如某個網頁包含 HTML 文件和  個 JPEG 圖片，則該網頁包含六個物件。
+- 基礎的 HTML 檔案會使用 URL 來參照其他物件，每個 URL 包含伺服器主機名稱和物件的路徑名稱。
+
+物件(object)
+
+- 可以用單一 URL 來定址的檔案，例如 HTML 檔、JPEG 圖片、JS 檔案、CSS 樣式表和視訊片段。
+- URL 範例: http://www.someSchool.edu/someDepartment/picture.gif
+  - 主機名稱: www.someSchool.edu
+  - 路徑名稱: /someDepartment/picture.gif
+
+網頁瀏覽器
+
+- 例如 IE 或是 Chrome
+- 實作的是 HTTP 的客戶端
+- 本書在討論資訊網時，會交替使用瀏覽器和客戶端這兩個詞。
+
+網站伺服器(Web Server)
+
+- 例如 Apache 或是微軟的 Internet Information Server
+- 實作 HTTP 的伺服端
+- 儲存著 Web 物件，每個物件都可以用 URL 定址
+
+HTTP 流程
+
+- HTTP 使用 TCP 作為它下層的傳輸協定(而非 UDP)。
+- HTTP 客戶端會先開啟與伺服器的 TCP 連線，連線建立後，瀏覽器行程和伺服器行程就會透過 socket 介面使用 TCP。
+  - 客戶端將 HTTP 請求傳給 socket 介面，並從 socket 介面接收 HTTP 回應。
+  - 伺服端從 socket 介面收到請求，並將回應傳給 socket 介面。
+  - 當客戶端將訊息傳給 socket，這個訊息就離開了客戶端的掌握，而交由 TCP 接手，TCP 提供的是可靠的資料傳輸服務，所以 HTTP 不需要擔心資料遺失或是 TCP 如何復原遺失的資料。
+- 無狀態協定(stateless protocol)
+  - 伺服器回傳檔案給客戶端時，並不會記下客戶端的資訊，當客戶端幾秒內重複請求了相同檔案，伺服器會重新發送該物件，因此 HTTP 被稱為無狀態協定。
+- HTTP 的原始版本稱為 HTTP/1.0 [RFC1945]，可追溯至 1990 年代初期。截至 2020 年，大多數 HTTP 傳輸都是透過 HTTP/1.1 [RFC7230] 進行，但也越來越多瀏覽器和網站伺服器支援 HTTP/2 [RFC7540]。
+
+### 2.2.2 非持續性與持續性連線
+
+非持續性連線(non-persistent connection) 的 HTTP
+
+- 每一對 請求/回應 都透過個別的 TCP 連線來傳送。
+- 假設有一份基礎的 HTML 和 10 張 JPEG 圖片放在伺服器上，HTML 檔案的 URL 為 http://www.someSchool.edu/someDepartment/home.index，則請求流程如下:
+  1. HTTP 客戶端行程開啟一筆 TCP 連線到伺服器 www.someSchool.edu 的埠號 80，這是 HTTP 的預設埠號，同時客戶端和伺服端會各開啟一個 socket。
+  2. HTTP 客戶端透過 socket 送出一筆 HTTP 請求訊息，這筆請求訊息包含路徑名稱，也就是 /someDepartment/home.index。
+  3. HTTP 伺服端從 socket 收到該請求訊息，然後從 RAM 或是磁碟取得物件 /someDepartment/home.index，將該物件封裝進 HTTP 回應訊息，透過 socket 回覆。
+  4. HTTP 伺服端會告知 TCP 請把 TCP 連線關閉。(TCP 會確定客戶端收到回應訊息才真的關閉)
+  5. HTTP 客戶端收到回應訊息，TCP 連線終止。客戶端會從回應訊息裡面得知這是一份 HTML檔案，並檢視這份 HTML 檔案，然後發現它參照到 10 份 JPEG 物件。
+  6. 針對每份被參照的 JPEG 物件，再重複一次前面四個步驟。
+- HTTP 只定義客戶端和伺服端行程之間的通訊協定，並不干預瀏覽器怎麼解讀 HTML 網頁。
+- 在上述例子中每筆 TCP 連線都會在伺服端送出物件之後關閉，不會繼續服務其他物件，同時先暫時省略了 TCP 連線是串列或並行的描述。
+- 下圖展示的是請求一個基礎 HTML 檔案的時序圖
+  - 來回時間(round-trip time, RTT): 一個小封包從客戶端到伺服端再回來的時間，包含處理延遲，佇列延遲，傳輸延遲(封包很小只有 header，所以這部分延遲很小)，傳播延遲。
+  - 當使用者按下超連結，瀏覽器會開啟 TCP 連線，並進行三次握手(three-way handshake):
+    - 第一次握手: 客戶端傳送一小段 TCP 區段(segment) 給伺服器。
+    - 第二次握手: 伺服端會確認並回應一小段 TCP 區段。
+    - 第三次握手: 客戶端會將 HTTP 請求訊息和第三次握手的 TCP 區段一起傳給伺服器。
+  - 總時間是兩個 RTT 和傳送 HTML 檔案的傳輸時間。
+
+![非持續性連線抓一個 HTML 檔：握手 1 RTT、請求與回應 1 RTT，再加上傳輸檔案的時間](ch02-nonpersistent-rtt.svg)
+
+持續性連線(persistent connection) 的 HTTP
+
+- 每一對 請求/ 回應 都透過重用同一條 TCP 連線。
+- 非持續性連線的缺點
+  - 對於每個請求物件，都必須建立和維護一個全新的連線，對於這些的每一個連線，都要配置 TCP 緩衝區，而且 TCP 變數必須保存在客戶端和伺服端。這對伺服器可能造成很大的負擔。
+  - 每個物件都有兩個 RTT 的傳送延遲，一個 RTT 用於建立 TCP 連線，另一個 RTT 用於請求和接收物件。
+- 使用 HTTP/1.1 持續性連線，伺服端回應物件之後，可以保持 TCP 連線開啟，讓一份基礎 HTML 和 10 個圖片共用一筆 TCP 連線。
+- 通常 HTTP 伺服器會在連線閒置一段時間後關閉(可以設定逾時參數) 。
+- HTTP 的預設模式是使用管線化的持續性連線。管線化是持續性連線上的一個加速方式，例如客戶端一次把 10 個圖片的請求按序送出，伺服器端也按序回應，都在同一個 RTT 裡。如果是非管線化，則必須等前一張圖片回應之後才送出下一張圖片的請求。
+
+### 2.2.3 HTTP 的訊息格式
+
+HTTP 規格 [RFC1945, RFC7230, RFC7540] 包含了 HTTP 訊息格式的定義，HTTP 訊息分成請求和回應。
+
+HTTP 請求訊息的範例:
+
+```txt
+GET /somedir/page.html HTTP/1.1
+Host: www.someschool.edu
+Connection: close
+User-agent: Mozilla/5.0
+Accept-language: fr
+```
+
+- 訊息是用普通的 ASCII 文字撰寫，一般人可以看懂。
+- 範例展示 5 行的 HTTP 請求訊息，但可以更多行，或是只有一行。
+  - 每一行訊息的末尾都有一個歸位字元(carriage return)和換行字元(line feed)。最後一行會多跟隨一對歸位和換行。
+- 請求行(request line): HTTP 請求訊息的第一行。
+  - 請求行有三個欄位: 方法欄位、URL 欄位、HTTP 版本欄位。
+  - 方法欄位包含 GET，POST，HEAD，PUT，DELETE。
+  - URL 欄位是物件的路徑名稱。
+  - HTTP 版本欄位是客戶端宣告它支援的 HTTP 版本。
+- 標頭行(header line): HTTP 請求訊息的第一行以外的後續的行。
+  - Host: www.someschool.edu
+    - 客戶端想要連接的主機，雖然跟該主機的 TCP 連線已經建立，照理說不需要再指定主機，但是這資訊有幫助於代理伺服器(快取伺服器)拿標頭行做 cache。
+  - Connection: close
+    - 跟伺服端說不要使用持續性連線。
+  - User-agent: Mozilla/5.0
+    - 對伺服器發出請求的使用者代理程式為何，例如瀏覽器的類型。
+    - Mozilla/5.0 是一種 Netscape 的瀏覽器。
+    - 伺服器可以傳送相同物件的不同版本給對應的使用者代理程式。
+  - Accept-language: fr
+    - 客戶端希望收到法文版物件，如果伺服器沒有，則回應預設版本。
+
+HTTP 請求訊息的一般格式
+
+![HTTP 請求訊息的一般格式：請求行、標頭行、空白行、資料主體，右邊對照一個 POST 範例](ch02-http-request-format.svg)
+
+- GET
+  - 使用 GET 方法時，資料主體會是空的。
+  - HTML 表單不一定要使用 POST 方法傳送請求，反而經常使用 GET 方法，將表單欄位的輸入資料加入 URL 當中，例如使用者在一個有兩個欄位的表單填寫了 monkeys 和 bananas，則 URL 的結構可能長這樣:
+    - www.somesite.com/animalsearch?monkeys&bananas
+- POST
+  - 使用 POST 方法時，表單或 JSON 內容會放在資料主體裡，並且在標頭行說明物件類型(Content-Type)和位元組數(Content-Length)。
+- HEAD
+  - 類似 GET，當伺服器收到 HEAD 請求，會忽略請求的物件，只回應一則 HTTP 訊息。開發者除錯時使用。
+- PUT
+  - 讓使用者或應用程式可以上傳物件到伺服器。
+- DELETE
+  - 讓使用者或應用程式可以刪除伺服器上的物件。
+
+HTTP 回應訊息的範例
+
+```txt
+HTTP/1.1 200 OK
+Connection: close
+Date: Tue, 18 Aug 2015 15:44:04 GMT
+Server: Apache/2.2.3 (CentOS)
+Last-Modified: Tue, 18 Aug 2015 15:11:03 GMT
+Content-Length: 6821
+Content-Type: text/html
+
+(data data data data data ...)
+```
+
+- 這則 HTTP 回應訊息包含三個區塊
+  - 狀態行(status line)
+    - 有三個欄位: 協定版本(伺服器正在使用 HTTP/1.1)、狀態碼、狀態訊息。
+  - 標頭行(header line)
+    - Connection: close
+      - 伺服器告訴客戶端，在送出訊息後就要關閉 TCP 連線。
+    - Date: Tue, 18 Aug 2015 15:44:04 GMT
+      - 伺服器建立 HTTP 回應的時間與日期。
+    - Server: Apache/2.2.3 (CentOS)
+      - 伺服器的種類。
+    - Last-Modified: Tue, 18 Aug 2015 15:11:03 GMT
+      - 該物件在伺服器上的最後修改時間與日期。
+    - Content-Length: 6821
+      - 該物件的位元組數
+    - Content-Type: text/html
+      - 該物件的類型，在 HTTP 協定中主要是看 Content-Type 而非副檔名。
+  - 資料主體(entity body)
+    - 訊息的實質內容，請求的物件本身。
+
+HTTP 回應訊息的一般格式
+
+![HTTP 回應訊息的一般格式：狀態行、標頭行、空白行、資料主體，右邊對照一個 201 Created 範例](ch02-http-response-format.svg)
+
+- 狀態碼和用語(reason phrase)
+  - 200 OK
+    - 請求成功，相關資訊已經回傳。
+  - 301 Moved Permanetly
+    - 物件已經永久移除，新的 URL 會標記在 Location: 標頭中。
+  - 400 Bad Request
+    - 一般性的錯誤碼，伺服器無法理解該筆請求。
+  - 404 Not found
+    - 請求的文件不在該伺服器上。
+  - 505 HTTP Version Not Supported
+    - 伺服器不支援請求的 HTTP 協定版本。
+
+HTTP 規格定義了許多標頭行，可以讓瀏覽器、伺服器、快取伺服器插入到訊息中(message)，瀏覽器會根據瀏覽器的類型和版本，以及使用者的瀏覽器設定，例如語言，來產生標頭行。伺服器端也很類似，各種不同的產品，版本和設定都會影響標頭行。
+
+### 2.2.4 使用者與伺服器的互動 : Cookie
+
+HTTP 伺服器是無狀態的，這簡化了伺服器的設計，但開發者經常希望網站可以識別不同的使用者，基於限制存取和客製化內容的目的。現今大多數網站都會使用 Cookie [RFC 6265]。
+
+Cookie 技術包含四項元件
+
+- HTTP 回應訊息中的 cookie 標頭行
+- HTTP 請求訊息中的 cookie 標頭行
+- 保存於使用者終端系統，由瀏覽器管理的 cookie 檔。
+- 伺服器裡的資料庫。
+
+Cookie 的運作方式如圖
+
+![cookie 的運作：伺服器用 Set-Cookie 發 ID，瀏覽器之後每次用 Cookie 標頭帶回，伺服器再用 ID 查資料庫](ch02-cookie.svg)
+
+- 當使用者第一次打開這個網頁，伺服器會建立一份唯一的識別編號，放在資料庫和 HTTP 回應訊息的標頭行裡面: `Set-cookie: sid=a7f3` 。
+- 瀏覽器收到 HTTP 回應訊息，看到 Set-cookie: 標頭之後，會將主機名稱和該編號紀錄在 cookie 檔案中，例如: `shop.example: sid=a7f3`。其中 shop.example 是主機名稱。
+- 接下來每次請求網頁，瀏覽器都會查閱 Cookie 檔案，取出該網站的識別編號，然後放在 HTTP 請求訊息的標頭行裡面: `Cookie: sid=a7f3`。因此網站(伺服器)就能夠認出這名老顧客。
+
+cookie 可以用來在無狀態的 HTTP 之上建立一個使用者會談層，讓伺服器在整個會談期間，能夠辨認該名使用者，雖然 cookie 可以優化使用者的體驗，但也有隱私權爭議，因為網站能夠知道使用者的相關資料，而且有可能將這些資料販賣給第三者。
+
+### 2.2.5 網頁快取
+
+網頁快取(Web cache)
+
+- 也稱為代理伺服器(proxy server)。
+- 代替原始伺服器滿足 HTTP 請求的網路實體，有自己的磁碟儲存空間，並且會在磁碟中保存最近請求的物件副本。
+- 使用者可以調整瀏覽器設定，讓每一筆 HTTP 請求都先導向網頁快取，例如瀏覽器正在請求 http://www.someschool.edu/campus.gif 這個物件，其過程如下:
+  - 瀏覽器建立一筆 TCP 連線到網頁快取，並送出該物件的 HTTP 請求。
