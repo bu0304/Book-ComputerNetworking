@@ -213,7 +213,7 @@ HTTP 流程
     - 第三次握手: 客戶端會將 HTTP 請求訊息和第三次握手的 TCP 區段一起傳給伺服器。
   - 總時間是兩個 RTT 和傳送 HTML 檔案的傳輸時間。
 
-![非持續性連線抓一個 HTML 檔：握手 1 RTT、請求與回應 1 RTT，再加上傳輸檔案的時間](ch02-nonpersistent-rtt.svg)
+![非持續性連線抓一個 HTML 檔：握手 1 RTT、請求與回應 1 RTT，再加上傳輸檔案的時間](images/ch02/nonpersistent-rtt.svg)
 
 持續性連線(persistent connection) 的 HTTP
 
@@ -262,7 +262,7 @@ Accept-language: fr
 
 HTTP 請求訊息的一般格式
 
-![HTTP 請求訊息的一般格式：請求行、標頭行、空白行、資料主體，右邊對照一個 POST 範例](ch02-http-request-format.svg)
+![HTTP 請求訊息的一般格式：請求行、標頭行、空白行、資料主體，右邊對照一個 POST 範例](images/ch02/http-request-format.svg)
 
 - GET
   - 使用 GET 方法時，資料主體會是空的。
@@ -312,7 +312,7 @@ Content-Type: text/html
 
 HTTP 回應訊息的一般格式
 
-![HTTP 回應訊息的一般格式：狀態行、標頭行、空白行、資料主體，右邊對照一個 201 Created 範例](ch02-http-response-format.svg)
+![HTTP 回應訊息的一般格式：狀態行、標頭行、空白行、資料主體，右邊對照一個 201 Created 範例](images/ch02/http-response-format.svg)
 
 - 狀態碼和用語(reason phrase)
   - 200 OK
@@ -341,7 +341,7 @@ Cookie 技術包含四項元件
 
 Cookie 的運作方式如圖
 
-![cookie 的運作：伺服器用 Set-Cookie 發 ID，瀏覽器之後每次用 Cookie 標頭帶回，伺服器再用 ID 查資料庫](ch02-cookie.svg)
+![cookie 的運作：伺服器用 Set-Cookie 發 ID，瀏覽器之後每次用 Cookie 標頭帶回，伺服器再用 ID 查資料庫](images/ch02/cookie.svg)
 
 - 當使用者第一次打開這個網頁，伺服器會建立一份唯一的識別編號，放在資料庫和 HTTP 回應訊息的標頭行裡面: `Set-cookie: sid=a7f3` 。
 - 瀏覽器收到 HTTP 回應訊息，看到 Set-cookie: 標頭之後，會將主機名稱和該編號紀錄在 cookie 檔案中，例如: `shop.example: sid=a7f3`。其中 shop.example 是主機名稱。
@@ -376,7 +376,7 @@ cookie 可以用來在無狀態的 HTTP 之上建立一個使用者會談層，�
 
 網頁快取的使用案例
 
-![機構網路與網際網路之間的瓶頸：100 Mbps 的機構 LAN 透過 15 Mbps 的連線連結接到公用網際網路](ch02-institution-bottleneck.svg)
+![機構網路與網際網路之間的瓶頸：100 Mbps 的機構 LAN 透過 15 Mbps 的連線連結接到公用網際網路](images/ch02/institution-bottleneck.svg)
 
 - 圖片說明
   - 上半部是公用網際網路，這些原始伺服器遍布於全球各地。
@@ -515,7 +515,7 @@ SMTP (Simple Mail Transfer Protocol) [RFC 5321] 的原始版本比 HTTP 更早�
 
 SMTP 的基本流程
 
-![Alice 寄信給 Bob：代理程式交給 Alice 的郵件伺服器排進佇列，再用 SMTP 直接送到 Bob 的郵件伺服器、放進 Bob 的信箱](ch02-smtp-alice-to-bob.svg)
+![Alice 寄信給 Bob：代理程式交給 Alice 的郵件伺服器排進佇列，再用 SMTP 直接送到 Bob 的郵件伺服器、放進 Bob 的信箱](images/ch02/smtp-alice-to-bob.svg)
 
 1. Alice 使用代理程式，填上 Bob 的電子郵件位址和撰寫訊息，並送出該訊息。
 2. Alice 的代理程式將訊息傳送到他的郵件伺服器，訊息被放在佇列中。

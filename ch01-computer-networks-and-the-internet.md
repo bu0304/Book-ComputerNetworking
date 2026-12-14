@@ -402,7 +402,7 @@ PS C:\Users\User> tracert google.com
   - 傳輸速率固定是該連結最大傳輸容量的一部分。
   - 下圖是一組電路交換網路，由四個電路交換器和四道連結構成，每道連結包含四個迴路，所以可以同時支援四台裝置連線。
 
-    ![電路交換網路：四個電路交換器，每條連結 4 條迴路，藍線是一條端對端迴路](ch01-circuit-switching.svg)
+    ![電路交換網路：四個電路交換器，每條連結 4 條迴路，藍線是一條端對端迴路](images/ch01/circuit-switching.svg)
 
   - 封包交換的擁護者認為，電路交換不是很理想，原因:
     - 傳輸效率較低，因為沉靜期(silent period) 處於閒置狀態。
@@ -442,7 +442,7 @@ PS C:\Users\User> tracert google.com
       - 每個時槽提供的傳輸速率為 1.536 Mbps / 24 = 64 kbps
       - 檔案傳輸時間總共需要 0.5 + 640,000 / 64 kbps = 10.5 秒
 
-![FDM 把頻率切成多段頻帶，每條連線一直佔用自己的頻帶；TDM 把時間切成時框和時槽，每條連線輪流使用整條連結](ch01-fdm-tdm.svg)
+![FDM 把頻率切成多段頻帶，每條連線一直佔用自己的頻帶；TDM 把時間切成時框和時槽，每條連線輪流使用整條連結](images/ch01/fdm-tdm.svg)
 
 ### 1.3.3 一群網路的網路
 
@@ -473,7 +473,7 @@ PS C:\Users\User> tracert google.com
   - 這些 Google 的伺服器都由他們私有的 TCP/IP 連結在一起，覆蓋了整個地球，和公用的網際網路區隔開來，這些 Google 私有網路只傳送/接收自己的伺服器流量。
   - Google 私有網路嘗試直接和低層級 ISP 連結，或是在 IXP 連結，藉此不需要依賴上層 ISP。不過有些連線 ISP 還是必須透過第一層 ISP 才連接得到，因此 Google 還是有連接到第一層 ISP 並付費。
 
-![ISP 的相互連接：第一層 ISP、地區 ISP、連線 ISP、IXP 與內容供應者，實線是付費連線，虛線是對等](ch01-isp-interconnection.svg)
+![ISP 的相互連接：第一層 ISP、地區 ISP、連線 ISP、IXP 與內容供應者，實線是付費連線，虛線是對等](images/ch01/isp-interconnection.svg)
 
 ## 1.4 封包交換網路的延遲，遺失，產出率
 
@@ -496,7 +496,7 @@ PS C:\Users\User> tracert google.com
   - 傳播延遲 = 兩個路由器的距離 / 傳播速率 = d / s
 - 這些延遲總計為總節點延遲(total nodal delay)
 
-![路由器 A 的節點延遲：處理延遲、佇列延遲、傳輸延遲 L/R、傳播延遲 d/s](ch01-nodal-delay.svg)
+![路由器 A 的節點延遲：處理延遲、佇列延遲、傳輸延遲 L/R、傳播延遲 d/s](images/ch01/nodal-delay.svg)
 
 ### 1.4.2 佇列延遲與封包遺失
 
@@ -609,7 +609,7 @@ PS C:\Users\User> tracert bbc.com
 - 圖 b
   - 產出率 = 瓶頸連結(bottleneck link)的速率 = min {R1, R2, R3, …, RN}
 
-![從伺服器到用戶端的產出率：由最慢的瓶頸連結決定](ch01-throughput-bottleneck.svg)
+![從伺服器到用戶端的產出率：由最慢的瓶頸連結決定](images/ch01/throughput-bottleneck.svg)
 
 假設有兩個終端系統連接到一個計算機網路:
 
@@ -620,7 +620,7 @@ PS C:\Users\User> tracert bbc.com
 - 圖 b
   - 有十台伺服器和十台客戶端連結到計算機網路，如果網路核心內有一條連結是十條下載都會經過的話，在 R 的量級較小的情況，可能會成為瓶頸連結。
 
-![10 對連線共用一條容量為 R 的瓶頸連結](ch01-shared-bottleneck.svg)
+![10 對連線共用一條容量為 R 的瓶頸連結](images/ch01/shared-bottleneck.svg)
 
 ## 1.5 協定層級與服務模型
 
@@ -660,7 +660,7 @@ PS C:\Users\User> tracert bbc.com
 
 ### 1.5.2 封裝 (Encapsulation)
 
-![封裝：來源端每層加上自己的標頭，交換器只處理到連結層、路由器處理到網路層，目的地逐層拆掉標頭](ch01-encapsulation.svg)
+![封裝：來源端每層加上自己的標頭，交換器只處理到連結層、路由器處理到網路層，目的地逐層拆掉標頭](images/ch01/encapsulation.svg)
 
 - 在上圖中:
   - 應用層訊息(Application-Layer Message) 會交給傳輸層，傳輸層附上自己的標頭，兩者合併就是傳輸層區段(Transport-Layer Segment)，這裡面包含:
