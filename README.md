@@ -2,6 +2,8 @@
 
 《電腦網際網路》的個人讀書筆記。
 
+文字純手工，圖片 Claude 產。
+
 原文書：*Computer Networking: A Top-Down Approach*，James F. Kurose、Keith W. Ross 著。
 
 ## 索引
