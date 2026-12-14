@@ -16,6 +16,10 @@
   - [2.2.6 HTTP/2](#226-http2)
 - [2.3 網際網路電子郵件](#23-網際網路電子郵件)
   - [2.3.1 SMTP](#231-smtp)
+  - [2.3.2 郵件訊息格式](#232-郵件訊息格式)
+  - [2.3.3 郵件存取協定](#233-郵件存取協定)
+- [2.4 DNS - 網際網路目錄服務](#24-dns---網際網路目錄服務)
+  - [2.4.1 DNS 所提供的服務](#241-dns-所提供的服務)
 
 ## 2.1 網路應用的原理
 
@@ -525,3 +529,125 @@ SMTP 的基本流程
 6. Bob 使用代理程式，讀取這則訊息。
 
 SMTP 通常不會使用中介的郵件伺服器來傳送郵件，例如 Alice 的郵件伺服器和 Bob 的郵件伺服器之間相隔很遠，還是會建立直接的 TCP 連線。
+
+要傳送郵件時，SMTP 客戶端會使用 TCP 建立連線到 SMTP 伺服端的埠號 25，並執行應用層的握手程序。以下範例在 TCP 連線建立之後緊接著發生:
+
+```txt
+S: 220 hamburger.edu // 狀態碼 + 網域
+C: HELO crepes.fr // 打招呼指令 + 說明自己是誰
+S: 250 Hello crepes.fr, pleased to meet you // 狀態碼 + 用語(類似 HTTP Code 旁邊的用語)
+C: MAIL FROM: <alice@crepes.fr>
+S: 250 alice@crepes.fr ... Sender ok
+C: RCPT TO: <bob@hamburger.edu>
+S: 250 bob@hamburger.edu ... Recipient ok
+C: DATA
+
+S: 354 Enter mail, end with "." on a line by itself
+C: Do you like ketchup?
+C: How about pickles?
+C: .
+S: 250 Message accepted for delivery
+C: QUIT
+S: 221 hamburger.edu closing connection
+```
+
+- S 表示 SMTP 伺服端(`hamburger.edu`)，C 表示 SMTP 客戶端(`crepes.fr`)。
+- 客戶端發出了五則命令，依序是
+  - HELO
+  - MAIL FROM
+  - RCPT TO
+  - DATA
+  - QUIT
+- 客戶端發送的訊息為:
+  ```txt
+  C: Do you like ketchup?
+  C: How about pickles?
+  ```
+- 客戶端會在每則訊息開始前使用 MAIL FROM，並在訊息結尾使用單獨的句號(.)，SMTP 選用的是持續性 TCP 連線，可以使用同一條 TCP 連線傳送其他訊息，所有訊息送出後使用 QUIT。
+- 伺服器送出回覆給每個命令，每筆回覆都包含回覆碼和一些選用的英文解釋。
+
+### 2.3.2 郵件訊息格式
+
+RFC 5322 定義了郵件標頭行的確切格式
+
+- 就像 HTTP，每行標頭行都是可讀的 ASCII 文字。
+- 每行標頭行都是關鍵字，冒號，數值所組成。
+- 必要的標頭行
+  - From:
+  - To:
+- 選用的標頭行
+  - Subject:
+- 範例:
+  ```txt
+  From: alice@crepes.fr
+  To: bob@hamburger.edu
+  Subject: Searching for the meaning of life.
+
+  (data data data data data ...)
+  ```
+
+### 2.3.3 郵件存取協定
+
+SMTP 將訊息從 Alice 的郵件伺服器傳送到 Bob 的郵件伺服器，但 Bob 無法透過 SMTP 取回(pull)信件，因為 SMTP 是一個推送(push)協定。
+
+現今有兩種方式，HTTP 和 IMAP，可以從郵件伺服器取回信件:
+
+- Bob 使用網頁版電子郵件或是手機應用程式(Gmail)，則使用者代理程式會使用 HTTP 來取得電子郵件。
+- Bob 使用 Microsoft Outlook 郵件客戶端，使用的是 RFC 3501 中定義的網際網路郵件存取協定(Internet Mail Access Protocol, IMAP)
+
+## 2.4 DNS - 網際網路目錄服務
+
+使用主機名稱(hostname) 或是 IP 位址(IP addresses) 來識別主機。
+
+主機名稱範例:
+
+- www.facebook.com
+- www.google.com
+- gaia.cs.umass.edu
+
+IP 位址範例:
+
+- 121.7.106.83
+
+### 2.4.1 DNS 所提供的服務
+
+人們偏好好記的主機名稱，而路由器偏好固定長度的 IP 位址，因此我們需要目錄服務將主機名稱轉譯成 IP 位址，這就是網域名稱系統(Domain Name System, DNS)。
+
+DNS 說明
+
+- DNS 是階層架構的分散式資料庫，同時 DNS 也是一種可以讓主機查詢該資料庫的應用層協定。
+- DNS 伺服器通常執行 Berkeley Internet Name Domain (BIND) 軟體 (Unix 機器)。
+- DNS 協定使用 UDP，埠號 53。
+- DNS 協定經常被其他應用層協定使用，例如 HTTP 和 SMTP。
+
+HTTP 使用 DNS 的流程範例
+
+1. 使用者主機想要傳送 HTTP 請求訊息給網站伺服器
+2. 使用者主機執行 DNS 應用的客戶端
+3. 瀏覽器從 URL 取出主機名稱 www.someschool.edu，將其交給 DNS 應用的客戶端
+4. DNS 客戶端傳送一筆查詢訊息，其中包含主機名稱，給 DNS 伺服器
+5. DNS 客戶端會收到一份回覆，其中包含該主機名稱的 IP 位址
+6. 瀏覽器收到來自 DNS 的 IP 位址，便開啟一筆 TCP 連線到位於該 IP 位址埠號 80 的 HTTP 伺服器行程。
+
+從此例可以知道，DNS 會對使用它的網際網路應用造成額外延遲，但通常我們所需的 IP 位址都會被快取在鄰近的 DNS 伺服器，因此可以減少 DNS 網路流量和平均的 DNS 延遲。
+
+DNS 的服務
+
+- 主機名稱轉譯成 IP 位址
+- 主機別名 (Host aliasing)
+  - 名稱複雜的主機可能會有一或多個別名，例如 relay1.west-coast.enterprise.com 是正規主機名稱(canonical hostname)，它可能有兩個別名 enterprise.com 和 www.enterprise.com。
+  - 應用程式可以呼叫 DNS，提供別名來取得該主機的正規主機名稱和 IP 位址。
+- 郵件伺服器別名(Mail server aliasing)
+  - Bob 的信箱是 bob@yahoo.mail，其中的 yahoo.mail 就是主機別名，更精確的說是郵件伺服器別名。yahoo.mail 的正規主機名稱可能長得像 relay1.west-coast.hotmail.com 之類的。
+  - 郵件應用程式可以呼叫 DNS，提供別名來取得該主機的正規主機名稱和 IP 位址。
+  - MX 紀錄(後續章節說明) 可以讓公司的郵件伺服器和網站伺服器擁有相同的主機名稱(別名)，例如都是 enterprise.com。
+- 負載分配(Load distribution)
+  - 一些忙碌的網站，例如 cnn.com，會使用多台重複的伺服器，在不同終端系統上執行，每台伺服器的 IP 位址不相同。DNS 資料庫會包含這組 IP 位址。
+  - 使用 DNS 查詢時，輸入主機名稱 cnn.com，會得到一組 IP 位址，並且每次查詢時，這組 IP 位址的順序會改變，避免流量集中在特定的伺服器。
+
+DNS 和 HTTP, FTP, SMTP 一樣是應用層協定，因為:
+
+1. 使用客戶端-伺服端模式執行在彼此通訊的兩具終端系統
+2. 仰賴下層的端到端傳輸協定
+
+但是 DNS 和資訊網，檔案傳輸，電子郵件等應用差異很大，DNS 提供的是核心的網際網路功能，實作卻位於網路邊際的客戶端和伺服端。網際網路的一個設計原則是將複雜的功能放在網路邊際，DNS 符合這個設計原則。
