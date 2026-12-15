@@ -20,6 +20,8 @@
   - [2.3.3 郵件存取協定](#233-郵件存取協定)
 - [2.4 DNS - 網際網路目錄服務](#24-dns---網際網路目錄服務)
   - [2.4.1 DNS 所提供的服務](#241-dns-所提供的服務)
+  - [2.4.2 綜觀 DNS 如何運作](#242-綜觀-dns-如何運作)
+  - [2.4.3 DNS 記錄與訊息](#243-dns-記錄與訊息)
 
 ## 2.1 網路應用的原理
 
@@ -651,3 +653,89 @@ DNS 和 HTTP, FTP, SMTP 一樣是應用層協定，因為:
 2. 仰賴下層的端到端傳輸協定
 
 但是 DNS 和資訊網，檔案傳輸，電子郵件等應用差異很大，DNS 提供的是核心的網際網路功能，實作卻位於網路邊際的客戶端和伺服端。網際網路的一個設計原則是將複雜的功能放在網路邊際，DNS 符合這個設計原則。
+
+### 2.4.2 綜觀 DNS 如何運作
+
+集中式的單一 DNS 伺服器無法有效擴充，原因:
+
+- 單點失效
+- 大量的網路流量: 需要服務數億台終端系統的請求
+- 遠距離集中式資料庫: 無法靠近所有區域，延遲很高
+- 維護: 資料庫龐大且需要經常更新以記錄每一台新的主機。
+
+因此 DNS 採用分散式資料庫的設計，以階層的方式遍佈在世界各地。
+
+![部分的 DNS 伺服器階層：根 DNS 伺服器底下是 com、org、edu 的 TLD 伺服器，再往下是各網域的官方 DNS 伺服器](images/ch02/dns-hierarchy.svg)
+
+DNS 伺服器有三類，它們以階層的方式編排:
+
+- 根(root) DNS 伺服器
+  - 查詢時，根伺服器提供 TLD 伺服器的 IP 位址。
+  - 全世界有超過 1000 個根伺服器，是 13 個不同的根伺服器的副本，分佈在世界各地，由 12 個組織管理，最終由網際網路號碼分配局(Internet Assigned Numbers Authority, IANA) 進行協調。
+  - 根伺服器清單可以在這裡查看: [https://www.iana.org/domains/root/servers](https://www.iana.org/domains/root/servers)。
+- 高階網域(top-level domain, TLD) DNS 伺服器
+  - 查詢時，TLD 伺服器提供官方 DNS 伺服器的 IP 位址。
+  - 每個高階網域(com, org, edu, gov) 或是國家級的高階網域(uk, fr, ca, jp) 都有 TLD 伺服器。
+- 官方(authoritative) DNS 伺服器
+  - 如果機構有讓大眾使用的主機，例如網站伺服器或郵件伺服器，就必須在官方 DNS 伺服器提供 DNS 記錄，讓大眾可以將主機名稱對應到 IP 位址。
+  - 機構可以選擇自己實作官方 DNS 伺服器，或者付費將記錄保存在某家服務供應商的官方 DNS 伺服器。
+
+區域(local) DNS 伺服器
+
+- 嚴格來說不屬於伺服器階層架構，但它位於 DNS 架構的核心。每家 ISP 都會提供用戶的主機一到多台區域 DNS 伺服器的 IP 位址(透過 DHCP，第四章介紹)。
+- ISP 提供的區域 DNS 伺服器通常在主機附近:
+  - 機構 ISP 提供的區域伺服器可能在同一個 LAN。
+  - 家用 ISP 提供的區域伺服器只和用戶主機隔幾個路由器。
+- 主機查詢 DNS 時，會向區域伺服器請求，區域伺服器扮演代理伺服器的角色，將請求轉送給 DNS 伺服器階層架構。
+
+DNS 查詢流程
+
+- 假設:
+  - 主機`cse.nyu.edu`需要`gaia.cs.umass.edu`的 IP 位址
+  - 主機`cse.nyu.edu`的區域 DNS 伺服器為 `dns.nyu.edu`
+  - 主機`gaia.cs.umass.edu`的官方 DNS 伺服器為`dns.umass.edu`
+- 流程
+  - 主機`cse.nyu.edu`發送一筆 DNS 查詢給區域伺服器`dns.nyu.edu`。
+  - 區域伺服器將查詢訊息傳送給根伺服器。
+    - 根伺服器發現`edu`尾碼，因此回傳負責該尾碼的 TLD 伺服器的 IP 位址列表。
+  - 區域伺服器將查詢訊息傳送給列表中的其中一台 TLD 伺服器。
+    - TLD 伺服器發現`umass.edu`尾碼，因此回傳麻州大學的官方 DNS 伺服器`dns.umass.edu`的 IP 位址 。
+  - 區域伺服器將查詢訊息傳送給官方 DNS 伺服器`dns.umass.edu`。
+    - 官方 DNS 伺服器回傳`gaia.cs.umass.edu`的 IP 位址。
+- 總共送出 8 筆 DNS 訊息，4 筆查詢訊息和 4 筆回覆訊息。
+- 遞迴式查詢(recursive query)
+  - 主機`cse.nyu.edu`向區域伺服器發送的 DNS 查詢屬於遞迴式，因為區域伺服器代表它去查詢，查到才回覆。
+- 迭代式查詢(iterative query)
+  - 區域伺服器依序向根伺服器，TLD 伺服器，官方伺服器發送的 DNS 查詢屬於迭代式。
+
+DNS 快取 (DNS caching)
+
+- 原理很簡單，在查詢鏈中，當 DNS 伺服器收到一對主機名稱和 IP 地址的查詢結果，就保存在自己的本機記憶體，有效時間通常是 2 天。
+- DNS 大量的利用快取來改善延遲，只有極少數 DNS 查詢會用到根伺服器。
+
+### 2.4.3 DNS 記錄與訊息
+
+資源記錄(resource record, RR)
+
+- 包含四項數值: (Name, Value, Type, TTL)
+  - TTL: 資源記錄存活的時間，也就是要快取多久。
+  - Name: 含義取決於 Type
+  - Value: 含義取決於 Type
+  - Type: 核心的有 A，NS，CNAME，MX 四種，其他有登記在 IANA 的還有數十種。
+- 核心的 RR 種類(範例省略 TTL)
+  - 一筆 Type A 記錄
+    - Name 為主機名稱，Value 為該主機的 IP 位址
+    - 範例: (relay1.bar.foo.com, 145.37.93.126, A)
+  - 一筆 Type NS 記錄
+    - Name 為網域，Value 為該網域的官方 DNS 伺服器主機名稱
+    - 範例: (foo.com, dns.foo.com, NS)
+    - 這類記錄用來在查詢鏈中進一步繞送 DNS 查詢。
+  - 一筆 CNAME 記錄
+    - Name 為別名，Value 為正規主機名稱
+    - 範例: (foo.com, relay1.bar.foo.com, CNAME)
+  - 一筆 MX 記錄
+    - Name 為別名，Value 為正規主機名稱(郵件伺服器)
+    - 範例: (foo.com, mail.bar.foo.com, MX)
+- 如果主機`gaia.cs.umass.edu`的官方 DNS 伺服器為`dns.umass.edu`，則該伺服器會持有主機 `gaia.cs.umass.edu` 的 Type A 記錄。(非官方伺服器可能也會有該主機的 Type A 記錄在 DNS 快取中)。
+- 假設某台 edu TLD 伺服器並非主機`gaia.cs.umass.edu`的官方 DNS 伺服器，則該伺服器會持有主機`gaia.cs.umass.edu` 所屬網域`umass.edu`的 Type NS 記錄，例如: (`umass.edu`, `dns.umass.edu`, NS)。
+- 承上，該 edu TLD 伺服器也會持有一筆`dns.umass.edu` 的 Type A 記錄。

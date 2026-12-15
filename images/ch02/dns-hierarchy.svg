@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" font-family="sans-serif" font-size="14">
+  <!-- 連線 -->
+  <g stroke="#8b949e" stroke-width="2" fill="none">
+    <path d="M380,78 V104 M150,104 H610 M150,104 V130 M380,104 V130 M610,104 V130"/>
+    <path d="M150,174 V202 M80,202 H220 M80,202 V228 M220,202 V228"/>
+    <path d="M380,174 V228"/>
+    <path d="M610,174 V202 M540,202 H680 M540,202 V228 M680,202 V228"/>
+  </g>
+
+  <!-- 根 -->
+  <rect x="295" y="24" width="170" height="54" rx="6" fill="#1f9cf0" stroke="#0b3d91" stroke-width="1.5"/>
+  <text x="380" y="56" text-anchor="middle" fill="#ffffff" font-weight="bold">根 DNS 伺服器</text>
+
+  <!-- TLD -->
+  <g fill="#d0d7de" stroke="#57606a" stroke-width="1.5">
+    <rect x="75" y="130" width="150" height="44" rx="6"/>
+    <rect x="305" y="130" width="150" height="44" rx="6"/>
+    <rect x="535" y="130" width="150" height="44" rx="6"/>
+  </g>
+  <g fill="#24292f" text-anchor="middle">
+    <text x="150" y="157">com DNS 伺服器</text>
+    <text x="380" y="157">org DNS 伺服器</text>
+    <text x="610" y="157">edu DNS 伺服器</text>
+  </g>
+
+  <!-- 權威 -->
+  <g fill="#d0d7de" stroke="#57606a" stroke-width="1.5">
+    <rect x="18" y="228" width="124" height="54" rx="6"/>
+    <rect x="158" y="228" width="124" height="54" rx="6"/>
+    <rect x="318" y="228" width="124" height="54" rx="6"/>
+    <rect x="478" y="228" width="124" height="54" rx="6"/>
+    <rect x="618" y="228" width="124" height="54" rx="6"/>
+  </g>
+  <g fill="#24292f" text-anchor="middle">
+    <text x="80" y="251">facebook.com</text><text x="80" y="271">DNS 伺服器</text>
+    <text x="220" y="251">amazon.com</text><text x="220" y="271">DNS 伺服器</text>
+    <text x="380" y="251">pbs.org</text><text x="380" y="271">DNS 伺服器</text>
+    <text x="540" y="251">nyu.edu</text><text x="540" y="271">DNS 伺服器</text>
+    <text x="680" y="251">umass.edu</text><text x="680" y="271">DNS 伺服器</text>
+  </g>
+</svg>
