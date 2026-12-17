@@ -22,6 +22,7 @@
   - [2.4.1 DNS 所提供的服務](#241-dns-所提供的服務)
   - [2.4.2 綜觀 DNS 如何運作](#242-綜觀-dns-如何運作)
   - [2.4.3 DNS 記錄與訊息](#243-dns-記錄與訊息)
+- [2.5 點對點檔案分送](#25-點對點檔案分送)
 
 ## 2.1 網路應用的原理
 
@@ -739,3 +740,88 @@ DNS 快取 (DNS caching)
 - 如果主機`gaia.cs.umass.edu`的官方 DNS 伺服器為`dns.umass.edu`，則該伺服器會持有主機 `gaia.cs.umass.edu` 的 Type A 記錄。(非官方伺服器可能也會有該主機的 Type A 記錄在 DNS 快取中)。
 - 假設某台 edu TLD 伺服器並非主機`gaia.cs.umass.edu`的官方 DNS 伺服器，則該伺服器會持有主機`gaia.cs.umass.edu` 所屬網域`umass.edu`的 Type NS 記錄，例如: (`umass.edu`, `dns.umass.edu`, NS)。
 - 承上，該 edu TLD 伺服器也會持有一筆`dns.umass.edu` 的 Type A 記錄。
+
+DNS 訊息格式
+
+- DNS 查詢和回覆的格式相同。
+- DNS 訊息開頭的 12 個位元組為標頭區段(header section) :
+  - 標頭區段的第一個欄位是 16 位元的數字識別碼，一對 DNS 請求和回覆有相同的識別碼。
+  - 第二個欄位是旗標，其中包含數個位元:
+    - 1 位元的查詢/回覆旗標，標記這則 DNS 訊息是查詢(0)還是回覆(1)
+    - 1 位元的官方旗標，如果該台伺服器是所查詢名稱的官方伺服器，則在回覆訊息中設定。
+    - 1 位元的遞迴需求旗標，客戶端可以設定，讓 DNS 伺服器在沒有相關紀錄時進行遞迴式查詢。
+    - 1 位元的遞迴可用欄位，如果 DNS 伺服器支援遞迴式查詢，便會在回覆訊息中設定。
+  - 接下來有四個數量欄位會指出四種資料出現在資料區段的數量。
+- 詢問區段(question section) 存放目前正在查詢的相關資訊，包含:
+  - 正在查詢的名稱
+  - RR 的種類，例如 Type A, Type MX
+- 答覆區段(answer section) 存放來自於 DNS 伺服器的回覆，存放的都是與一開始的查詢名稱相關的資源紀錄:
+  - 每筆資源紀錄(RR) 都包含 Name，Value，Type，TTL 欄位。
+  - 如果有多個重複的網站伺服器的話，一個主機名稱可能有多個 IP 位址，因此答覆區段可能包含多筆 RR。
+- 官方區段(authority section)
+  - 其他官方伺服器的紀錄。
+- 附加區段(additional section)
+  - 其他有用的紀錄，例如 MX 查詢的回覆訊息中，可能會多帶一筆 Type A 紀錄，提供該郵件伺服器的正規主機名稱的 IP 位址。
+
+使用 nslookup
+
+- 大多數 Windows 和 UNIX 系統都有這個指令，可以發送 DNS 查詢給任意一台 DNS 伺服器(根，TLD，官方)。
+
+在 DNS 資料庫加入紀錄
+
+- 假設我們想註冊網域 `networkutopia.com`，可以找一家網域名稱註冊商(registrar) 幫忙，他會驗證網域名稱的唯一性，將網域名稱輸入資料庫，並收取費用。
+- Internet Corporation for Assigned Names and Numbers (ICANN) 核可了許多不同的註冊商，完整清單在這裡查看:
+  - https://www.icann.org/en/contracted-parties/accredited-registrars/list-of-accredited-registrars?page=1
+- 註冊網域時，需要提供主要和次要的官方 DNS 伺服器的名稱及 IP 位址，例如:
+  - 主要: dns1.networkutopia.com，212.212.212.1
+  - 次要: dns2.networkutopia.com，212.212.212.2
+- 接著註冊商會確保這兩台官方 DNS 伺服器的一筆 Type NS 和一筆 Type A 紀錄被加到 TLD com 伺服器，例如針對主要的那台官方伺服器，會增加:
+  - (networkutopia.com, dns1.networkutopia.com, NS)
+  - (dns1.networkutopia.com, 212.212.212.1, A)
+- 接著我們必須確認網站伺服器的 Type A 紀錄和郵件伺服器的 Type MX 紀錄都已經輸入到官方 DNS 伺服器。
+- 假設有一位訪客，打開了 www.networkutopia.com，DNS 查詢流程如下:
+  - 主機送出一筆 DNS 查詢給區域 DNS 伺服器。
+  - 區域 DNS 伺服器送出一筆 DNS 查詢給 TLD com 伺服器，得到了一筆 Type NS 和一筆 Type A 紀錄。(如果區域伺服器沒有快取，需要先送出一筆查詢給根伺服器)
+  - 區域 DNS 伺服器送出一筆 DNS 查詢給官方伺服器，得到一筆 Type A 紀錄，其中包含網站伺服器的 IP 位址。
+  - 區域 DNS 伺服器將網站伺服器的 IP 位址回傳給主機，主機就可以透過 TCP 連線到該 IP 位址，並送出 HTTP 請求。
+
+DNS 的弱點
+
+- 針對 DNS 伺服器的頻寬滿載攻擊。
+  - 針對根伺服器發送 ICMP ping 訊息。損失少，封包過濾器擋住 ICMP ping 訊息，且大多數區域伺服器都有快取。
+  - 針對頂級域名伺服器發送大量 DNS 查詢。約一天時間各家網站受到干擾。
+- 中間人攻擊 (man-in-the-middle attack)
+  - 攻擊者攔截主機的查詢，並給予虛假的回應。
+- DNS 快取汙染攻擊(DNS poisoning attack)
+  - 攻擊者向 DNS 伺服器發送虛假回應，讓 DNS 伺服器將其加入快取。
+
+## 2.5 點對點檔案分送
+
+![檔案傳布問題示意圖：伺服器以 us 上傳檔案 F，N 個對等點各自以 u 上傳、以 d 下載，全部透過網際網路相連](images/ch02/file-distribution.svg)
+
+- 假設:
+  - 伺服器與對等點 (peer) 都是透過連線連結連接到網際網路。
+  - 伺服器的連線連結上傳速率 us，其他對等點的連線連結上傳速率為 ui，下載速率 di。
+  - 想傳布的檔案大小 F 位元。
+  - 想取得該檔案的對等點數量為 N。
+  - 假設網際網路核心有充足的頻寬，瓶頸都在網路連線。
+- 傳布時間(distribution time) = N 個對等點都收到這檔案的時間。
+- 客戶端-伺服端架構的傳布時間記為 Dcs
+  - 伺服器總共要上傳 NF 位元，因此 Dcs ≥ (NF/us)。
+  - 將下載速率最低的對等點的速率記為 dmin，因此 Dcs ≥ F/dmin
+  - 合併後得到 Dcs ≥ max {NF/us, F/dmin}
+  - 當 N 增加，伺服器要上傳更多位元，NF/us 越大，最後 Dcs 就等於 NF/us。
+  - 因此客戶端-伺服端架構的傳布時間隨 N 線性增加。
+- P2P 架構的傳布時間記為 Dp2p
+  - 在簡化的情況，伺服器將檔案的其中一個位元送入連線連結之後，對等點會幫忙傳布該位元，因此伺服器最少只需上傳 F 位元，得到 Dp2p ≥ F/us
+  - 跟客戶端-伺服端架構相同，要等下載速率最慢的對等點完成下載，因此 Dp2p ≥ F/dmin
+  - 伺服器和 N 個對等點總共要上傳 NF 位元，總上傳速率為 Utotal = us+u1+u2+…+uN，因此 Dp2p ≥ NF/Utotal
+  - 合併後得到 Dp2p ≥ max {F/us, F/dmin, NF/Utotal}
+  - 當 N 增加，伺服器和對等點可以幫忙上傳這些 NF 位元，NF/Utotal 是一條相當平緩的線。
+  - P2P 架構的應用具有自我擴充性，用戶是這些位元的消費者，同時也是轉手傳布者。
+
+![P2P 架構與客戶端－伺服端架構的傳布時間：客戶端－伺服端隨 N 線性增加，P2P 則逐漸趨於平緩](images/ch02/distribution-time.svg)
+
+BitTorrent
+
+- 一種熱門的檔案傳布 P2P 協定。

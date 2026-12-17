@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 640" width="760" height="640" font-family="sans-serif" font-size="14">
+  <defs>
+    <marker id="up" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#1f9cf0"/></marker>
+    <marker id="down" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#8b949e"/></marker>
+    <g id="server">
+      <rect x="-18" y="0" width="36" height="56" rx="3" fill="#d0d7de" stroke="#57606a" stroke-width="1.5"/>
+      <g stroke="#57606a" stroke-width="1.5"><line x1="-11" y1="12" x2="11" y2="12"/><line x1="-11" y1="20" x2="11" y2="20"/></g>
+      <circle cx="0" cy="44" r="3" fill="#57606a"/>
+    </g>
+    <g id="client">
+      <rect x="-25" y="0" width="50" height="36" rx="2" fill="#d0d7de" stroke="#57606a" stroke-width="1.5"/>
+      <rect x="-6" y="36" width="12" height="7" fill="#d0d7de" stroke="#57606a" stroke-width="1.5"/>
+      <rect x="-17" y="43" width="34" height="5" rx="1" fill="#d0d7de" stroke="#57606a" stroke-width="1.5"/>
+    </g>
+  </defs>
+
+  <!-- 網際網路 -->
+  <path d="M546,325 C544,340 532,356 523,368 C514,381 502,390 492,399 C481,408 472,417 461,423 C450,429 437,433 425,434 C414,435 401,432 390,430 C379,429 369,427 357,426 C345,425 331,427 319,423 C306,420 291,414 280,405 C270,395 263,382 257,368 C251,355 247,340 246,325 C244,310 244,293 250,279 C256,266 268,253 280,245 C293,237 309,235 322,232 C335,228 346,227 357,224 C368,221 379,216 390,214 C401,213 414,213 425,216 C437,219 447,226 458,232 C469,238 480,243 492,251 C504,259 521,267 530,279 C539,292 547,310 546,325Z" fill="#8b949e" fill-opacity="0.15" stroke="#8b949e" stroke-opacity="0.5" stroke-width="1.2"/>
+  <text x="390" y="330" text-anchor="middle" fill="#8b949e" font-weight="bold" font-size="16">網際網路</text>
+
+  <!-- 檔案 F 與伺服器 -->
+  <path d="M74,120 V160 A22,7 0 0 0 118,160 V120" fill="#d0d7de" stroke="#57606a" stroke-width="1.5"/>
+  <ellipse cx="96" cy="120" rx="22" ry="7" fill="#d0d7de" stroke="#57606a" stroke-width="1.5"/>
+  <text x="96" y="100" text-anchor="middle" fill="#8b949e">檔案：F</text>
+  <text x="165" y="100" text-anchor="middle" fill="#8b949e">伺服器</text>
+
+  <!-- 對等點：藍色是上傳 u，灰色是下載 d -->
+  <use href="#client" x="320" y="26"/>
+  <line x1="325" y1="92" x2="356" y2="216" stroke="#1f9cf0" stroke-width="2" marker-end="url(#up)"/>
+  <line x1="368" y1="213" x2="336" y2="89" stroke="#8b949e" stroke-width="2" marker-end="url(#down)"/>
+  <text x="324" y="163" text-anchor="middle" fill="#1f9cf0" font-weight="bold" font-size="15">u<tspan font-size="11" dy="4">1</tspan></text>
+  <text x="368" y="152" text-anchor="middle" fill="#8b949e" font-weight="bold" font-size="15">d<tspan font-size="11" dy="4">1</tspan></text>
+  <use href="#client" x="505" y="34"/>
+  <line x1="482" y1="96" x2="433" y2="211" stroke="#1f9cf0" stroke-width="2" marker-end="url(#up)"/>
+  <line x1="444" y1="216" x2="493" y2="101" stroke="#8b949e" stroke-width="2" marker-end="url(#down)"/>
+  <text x="442" y="152" text-anchor="middle" fill="#1f9cf0" font-weight="bold" font-size="15">u<tspan font-size="11" dy="4">2</tspan></text>
+  <text x="484" y="170" text-anchor="middle" fill="#8b949e" font-weight="bold" font-size="15">d<tspan font-size="11" dy="4">2</tspan></text>
+  <use href="#client" x="675" y="191"/>
+  <line x1="632" y1="225" x2="528" y2="265" stroke="#1f9cf0" stroke-width="2" marker-end="url(#up)"/>
+  <line x1="533" y1="276" x2="637" y2="236" stroke="#8b949e" stroke-width="2" marker-end="url(#down)"/>
+  <text x="574" y="234" text-anchor="middle" fill="#1f9cf0" font-weight="bold" font-size="15">u<tspan font-size="11" dy="4">3</tspan></text>
+  <text x="591" y="277" text-anchor="middle" fill="#8b949e" font-weight="bold" font-size="15">d<tspan font-size="11" dy="4">3</tspan></text>
+  <use href="#client" x="680" y="401"/>
+  <line x1="641" y1="405" x2="530" y2="367" stroke="#1f9cf0" stroke-width="2" marker-end="url(#up)"/>
+  <line x1="526" y1="378" x2="638" y2="417" stroke="#8b949e" stroke-width="2" marker-end="url(#down)"/>
+  <text x="591" y="375" text-anchor="middle" fill="#1f9cf0" font-weight="bold" font-size="15">u<tspan font-size="11" dy="4">4</tspan></text>
+  <text x="576" y="419" text-anchor="middle" fill="#8b949e" font-weight="bold" font-size="15">d<tspan font-size="11" dy="4">4</tspan></text>
+  <use href="#client" x="525" y="564"/>
+  <line x1="510" y1="545" x2="453" y2="434" stroke="#1f9cf0" stroke-width="2" marker-end="url(#up)"/>
+  <line x1="442" y1="440" x2="499" y2="551" stroke="#8b949e" stroke-width="2" marker-end="url(#down)"/>
+  <text x="496" y="487" text-anchor="middle" fill="#1f9cf0" font-weight="bold" font-size="15">u<tspan font-size="11" dy="4">5</tspan></text>
+  <text x="456" y="508" text-anchor="middle" fill="#8b949e" font-weight="bold" font-size="15">d<tspan font-size="11" dy="4">5</tspan></text>
+  <use href="#client" x="255" y="564"/>
+  <line x1="281" y1="551" x2="341" y2="434" stroke="#1f9cf0" stroke-width="2" marker-end="url(#up)"/>
+  <line x1="330" y1="429" x2="270" y2="545" stroke="#8b949e" stroke-width="2" marker-end="url(#down)"/>
+  <text x="326" y="505" text-anchor="middle" fill="#1f9cf0" font-weight="bold" font-size="15">u<tspan font-size="11" dy="4">6</tspan></text>
+  <text x="285" y="484" text-anchor="middle" fill="#8b949e" font-weight="bold" font-size="15">d<tspan font-size="11" dy="4">6</tspan></text>
+  <use href="#client" x="75" y="321"/>
+  <line x1="116" y1="348" x2="240" y2="341" stroke="#1f9cf0" stroke-width="2" marker-end="url(#up)"/>
+  <line x1="240" y1="329" x2="116" y2="336" stroke="#8b949e" stroke-width="2" marker-end="url(#down)"/>
+  <text x="179" y="366" text-anchor="middle" fill="#1f9cf0" font-weight="bold" font-size="15">u<tspan font-size="11" dy="4">N</tspan></text>
+  <text x="177" y="321" text-anchor="middle" fill="#8b949e" font-weight="bold" font-size="15">d<tspan font-size="11" dy="4">N</tspan></text>
+  <use href="#server" x="165" y="112"/>
+  <line x1="193" y1="163" x2="283" y2="237" stroke="#1f9cf0" stroke-width="2" marker-end="url(#up)"/>
+  <text x="252" y="189" text-anchor="middle" fill="#1f9cf0" font-weight="bold" font-size="15">u<tspan font-size="11" dy="4">s</tspan></text>
+
+  <!-- 第 6 個與第 N 個之間省略 -->
+  <g fill="#8b949e"><circle cx="128" cy="462" r="4"/><circle cx="146" cy="482" r="4"/><circle cx="164" cy="502" r="4"/></g>
+</svg>
