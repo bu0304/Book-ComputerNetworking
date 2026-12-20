@@ -28,6 +28,10 @@
   - [2.6.2 HTTP 串流與 DASH](#262-http-串流與-dash)
   - [2.6.3 內容傳遞網路 (CDN)](#263-內容傳遞網路-cdn)
   - [2.6.4 案例研究: Netflix 和 YouTube](#264-案例研究-netflix-和-youtube)
+- [2.7 Socket 程式設計: 建立網路應用程式](#27-socket-程式設計-建立網路應用程式)
+  - [2.7.1 使用 UDP 的 socket 程式設計](#271-使用-udp-的-socket-程式設計)
+  - [2.7.2 使用 TCP 的 socket 程式設計](#272-使用-tcp-的-socket-程式設計)
+- [2.8 總結](#28-總結)
 
 ## 2.1 網路應用的原理
 
@@ -958,3 +962,52 @@ YouTube
 - YouTube 和 Netflix 一樣，廣泛使用 CDN 技術分發視訊，並在數百個 IXP 和 ISP 安裝了伺服器叢集。
 - Google 使用 pull-caching 和 DNS 重定向，且它的叢集選擇策略會將客戶端指向客戶端與叢集之間 RTT 最低的叢集，為了平衡叢集的負載，有時客戶端會被引導到較遠的叢集。
 - YouTube 使用 HTTP 串流傳輸，也採用自適應串流(DASH)。
+
+## 2.7 Socket 程式設計: 建立網路應用程式
+
+許多網路應用是由一對程式構成:
+
+- 客戶端程式
+- 伺服端程式
+
+這兩個程式透過讀取和寫入 socket 來彼此通訊。在建立網路應用時，開發者的主要工作就是為這兩者撰寫程式碼。
+
+一些網路應用選擇遵循 RFC 協定或者某些標準文件進行實作，另一些網路應用遵循有專利的協定，或者非公領域的協定，開發時要避免使用 RFC 定義的公認埠號。
+
+### 2.7.1 使用 UDP 的 socket 程式設計
+
+程式碼參考:
+
+- [src/ch02/UDPClient.py](src/ch02/UDPClient.py)
+- [src/ch02/UDPServer.py](src/ch02/UDPServer.py)
+
+執行方式:
+
+1. 開兩個 CLI 分頁
+2. 在第一個 CLI 分頁執行伺服端程式
+
+```txt
+$ python C:\Users\User\Book-ComputerNetworking\src\ch02\UDPServer.py
+The server is ready to receive
+```
+
+3. 在第二個 CLI 分頁執行客戶端程式，並輸入回答，收到大寫句子表示伺服器回傳成功
+
+```txt
+$ python C:\Users\User\Book-ComputerNetworking\src\ch02\UDPClient.py
+Input lowercase sentence: hello, opus 5.5 !
+ HELLO, OPUS 5.5 !
+```
+
+### 2.7.2 使用 TCP 的 socket 程式設計
+
+程式碼參考:
+
+- [src/ch02/TCPClient.py](src/ch02/TCPClient.py)
+- [src/ch02/TCPServer.py](src/ch02/TCPServer.py)
+
+執行方式跟上一小節的 UDP 程式完全相同。
+
+## 2.8 總結
+
+(略)
