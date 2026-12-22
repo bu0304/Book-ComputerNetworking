@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 490" width="600" height="490" font-family="sans-serif" font-size="15">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#8b949e"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#1f9cf0"/></marker>
+    <!-- 狀態：虛線箭頭指向初始狀態，藍色是狀態轉移 -->
+    <g id="state">
+      <line x1="50" y1="40" x2="127" y2="83" stroke="#8b949e" stroke-width="2" stroke-dasharray="7,5" marker-end="url(#a)"/>
+      <circle cx="190" cy="118" r="70" fill="#d0d7de" stroke="#57606a" stroke-width="1.5"/>
+      <path d="M249,80 A46,46 0 1 1 250,157" fill="none" stroke="#1f9cf0" stroke-width="2.5" marker-end="url(#b)"/>
+      <line x1="338" y1="111" x2="560" y2="111" stroke="#8b949e" stroke-width="1.5"/>
+    </g>
+  </defs>
+
+  <!-- a. 傳送端 -->
+  <use href="#state"/>
+  <g fill="#24292f" text-anchor="middle"><text x="190" y="113">等待來自</text><text x="190" y="134">上層的呼叫</text></g>
+  <g fill="#8b949e" font-family="Consolas, monospace">
+    <text x="340" y="101">rdt_send(data)</text>
+    <text x="340" y="132">packet=make_pkt(data)</text>
+    <text x="340" y="153">udt_send(packet)</text>
+  </g>
+  <text x="190" y="218" text-anchor="middle" fill="#8b949e" font-weight="bold">a. rdt1.0: 傳送端</text>
+
+  <!-- b. 接收端 -->
+  <g transform="translate(0,240)">
+    <use href="#state"/>
+    <g fill="#24292f" text-anchor="middle"><text x="190" y="113">等待來自</text><text x="190" y="134">下層的呼叫</text></g>
+    <g fill="#8b949e" font-family="Consolas, monospace">
+      <text x="340" y="101">rdt_rcv(packet)</text>
+      <text x="340" y="132">extract(packet,data)</text>
+      <text x="340" y="153">deliver_data(data)</text>
+    </g>
+    <text x="190" y="218" text-anchor="middle" fill="#8b949e" font-weight="bold">b. rdt1.0: 接收端</text>
+  </g>
+</svg>

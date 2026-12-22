@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 650" width="870" height="650" font-family="sans-serif" font-size="14">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#8b949e"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#1f9cf0"/></marker>
+    <g id="host">
+      <rect x="-25" y="0" width="50" height="36" rx="2" fill="#d0d7de" stroke="#57606a" stroke-width="1.5"/>
+      <rect x="-6" y="36" width="12" height="7" fill="#d0d7de" stroke="#57606a" stroke-width="1.5"/>
+      <rect x="-17" y="43" width="34" height="5" rx="1" fill="#d0d7de" stroke="#57606a" stroke-width="1.5"/>
+    </g>
+    <g id="pipe" fill="#d0d7de" stroke="#57606a" stroke-width="1.5">
+      <path d="M8,0 H112 A8,20 0 0 1 112,40 H8"/>
+      <ellipse cx="8" cy="20" rx="8" ry="20"/>
+    </g>
+    <rect id="data" width="24" height="14" fill="#9ecbff" stroke="#3b6ea8" stroke-width="1.2"/>
+    <rect id="packet" width="36" height="20" fill="#1f9cf0" stroke="#3b6ea8" stroke-width="1.2"/>
+  </defs>
+
+  <!-- 分層 -->
+  <g fill="#8b949e" font-weight="bold" text-anchor="middle">
+    <text x="55" y="140">應用層</text>
+    <text x="55" y="320">傳輸層</text>
+    <text x="55" y="490">網路層</text>
+  </g>
+  <g stroke="#8b949e" stroke-width="1.2" stroke-dasharray="6,5">
+    <path d="M110,210 H460 M490,210 H850 M110,420 H460 M490,420 H850"/>
+  </g>
+
+  <!-- a. 所提供的服務 -->
+  <use href="#host" x="200" y="26"/>
+  <use href="#host" x="380" y="26"/>
+  <g fill="#d0d7de" stroke="#57606a" stroke-width="1.5">
+    <ellipse cx="200" cy="130" rx="54" ry="32"/>
+    <ellipse cx="380" cy="130" rx="54" ry="32"/>
+  </g>
+  <g fill="#24292f" text-anchor="middle">
+    <text x="200" y="126">傳送端</text><text x="200" y="145">行程</text>
+    <text x="380" y="126">接收端</text><text x="380" y="145">行程</text>
+  </g>
+  <g fill="none" stroke="#8b949e" stroke-width="2.5">
+    <path d="M200,162 V310 H229" marker-end="url(#a)"/>
+    <path d="M350,310 H380 V164" marker-end="url(#a)"/>
+  </g>
+  <use href="#pipe" x="230" y="290"/>
+  <text x="290" y="354" text-anchor="middle" fill="#8b949e">可靠通道</text>
+  <use href="#data" x="212" y="170"/>
+  <use href="#data" x="392" y="186"/>
+  <g stroke="#1f9cf0" stroke-width="2">
+    <line x1="224" y1="185" x2="224" y2="203" marker-end="url(#b)"/>
+    <line x1="404" y1="185" x2="404" y2="168" marker-end="url(#b)"/>
+  </g>
+
+  <!-- b. 服務實作 -->
+  <use href="#host" x="580" y="26"/>
+  <use href="#host" x="760" y="26"/>
+  <g fill="#d0d7de" stroke="#57606a" stroke-width="1.5">
+    <rect x="515" y="262" width="130" height="74"/>
+    <rect x="695" y="262" width="130" height="74"/>
+  </g>
+  <g fill="#24292f" text-anchor="middle">
+    <text x="580" y="285">可靠的資料</text><text x="580" y="304">傳輸協定</text><text x="580" y="323">（傳送端）</text>
+    <text x="760" y="285">可靠的資料</text><text x="760" y="304">傳輸協定</text><text x="760" y="323">（接收端）</text>
+  </g>
+  <g fill="none" stroke="#8b949e" stroke-width="2.5">
+    <path d="M580,180 V260" marker-end="url(#a)"/>
+    <path d="M760,262 V180" marker-end="url(#a)"/>
+    <path d="M580,338 V418" marker-start="url(#a)" marker-end="url(#a)"/>
+    <path d="M760,338 V418" marker-start="url(#a)" marker-end="url(#a)"/>
+    <path d="M580,422 V480 H609" marker-start="url(#a)" marker-end="url(#a)"/>
+    <path d="M760,422 V480 H731" marker-start="url(#a)" marker-end="url(#a)"/>
+  </g>
+  <use href="#pipe" x="610" y="460"/>
+  <text x="670" y="524" text-anchor="middle" fill="#8b949e">不可靠的通道</text>
+  <g fill="#8b949e" font-family="Consolas, monospace" text-anchor="end">
+    <text x="570" y="240">rdt_send()</text>
+    <text x="750" y="240">deliver_data()</text>
+    <text x="570" y="382">udt_send()</text>
+    <text x="750" y="382">rdt_rcv()</text>
+  </g>
+  <use href="#data" x="592" y="220"/>
+  <use href="#data" x="772" y="238"/>
+  <use href="#packet" x="592" y="362"/>
+  <use href="#packet" x="772" y="378"/>
+  <g stroke="#1f9cf0" stroke-width="2">
+    <line x1="604" y1="235" x2="604" y2="254" marker-end="url(#b)"/>
+    <line x1="784" y1="237" x2="784" y2="218" marker-end="url(#b)"/>
+    <line x1="610" y1="383" x2="610" y2="404" marker-end="url(#b)"/>
+    <line x1="790" y1="377" x2="790" y2="356" marker-end="url(#b)"/>
+  </g>
+
+  <!-- 小標與圖例 -->
+  <path d="M110,546 V558 H460 V546 M285,558 V566 M490,546 V558 H850 V546 M670,558 V566" fill="none" stroke="#8b949e" stroke-width="1.5"/>
+  <g fill="#8b949e" font-weight="bold" text-anchor="middle">
+    <text x="285" y="585">a. 所提供的服務</text>
+    <text x="670" y="585">b. 服務實作</text>
+  </g>
+  <g fill="#8b949e">
+    <text x="34" y="627">圖例：</text>
+    <use href="#data" x="84" y="615"/><text x="114" y="627">資料</text>
+    <use href="#packet" x="166" y="612"/><text x="208" y="627">封包</text>
+  </g>
+</svg>

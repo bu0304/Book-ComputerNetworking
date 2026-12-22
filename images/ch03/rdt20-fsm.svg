@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 950 880" width="950" height="880" font-family="sans-serif" font-size="15">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#8b949e"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#1f9cf0"/></marker>
+  </defs>
+
+  <!-- 初始狀態 -->
+  <g stroke="#8b949e" stroke-width="2" stroke-dasharray="7,5">
+    <line x1="50" y1="172" x2="127" y2="215" marker-end="url(#a)"/>
+    <line x1="50" y1="582" x2="127" y2="625" marker-end="url(#a)"/>
+  </g>
+  <!-- 狀態 -->
+  <g fill="#d0d7de" stroke="#57606a" stroke-width="1.5">
+    <circle cx="190" cy="250" r="70"/>
+    <circle cx="510" cy="250" r="70"/>
+    <circle cx="190" cy="660" r="70"/>
+  </g>
+  <g fill="#24292f" text-anchor="middle">
+    <text x="190" y="245">等待來自</text><text x="190" y="266">上層的呼叫</text>
+    <text x="510" y="245">等待 ACK</text><text x="510" y="266">或 NAK</text>
+    <text x="190" y="655">等待來自</text><text x="190" y="676">下層的呼叫</text>
+  </g>
+  <!-- 狀態轉移 -->
+  <g fill="none" stroke="#1f9cf0" stroke-width="2.5">
+    <path d="M203,181 C250,105 450,105 495,180" marker-end="url(#b)"/>
+    <path d="M497,319 C450,395 250,395 205,320" marker-end="url(#b)"/>
+    <path d="M569,212 A46,46 0 1 1 570,289" marker-end="url(#b)"/>
+    <path d="M152,601 A46,46 0 1 1 229,600" marker-end="url(#b)"/>
+    <path d="M152,719 A46,46 0 1 0 229,720" marker-end="url(#b)"/>
+  </g>
+  <!-- 事件（線上）與動作（線下） -->
+  <g stroke="#8b949e" stroke-width="1.5">
+    <line x1="228" y1="50" x2="478" y2="50"/>
+    <line x1="658" y1="243" x2="926" y2="243"/>
+    <line x1="214" y1="413" x2="486" y2="413"/>
+    <line x1="268" y1="550" x2="562" y2="550"/>
+    <line x1="268" y1="745" x2="578" y2="745"/>
+  </g>
+  <g fill="#8b949e" font-family="Consolas, monospace">
+    <text x="230" y="40">rdt_send(data)</text>
+    <text x="230" y="71">sndpkt=make_pkt(data,checksum)</text>
+    <text x="230" y="92">udt_send(sndpkt)</text>
+
+    <text x="660" y="233">rdt_rcv(rcvpkt) &amp;&amp; isNAK(rcvpkt)</text>
+    <text x="660" y="264">udt_send(sndpkt)</text>
+
+    <text x="350" y="403" text-anchor="middle">rdt_rcv(rcvpkt) &amp;&amp; isACK(rcvpkt)</text>
+    <text x="350" y="435" text-anchor="middle">Λ</text>
+
+    <text x="270" y="540">rdt_rcv(rcvpkt) &amp;&amp; corrupt(rcvpkt)</text>
+    <text x="270" y="571">sndpkt=make_pkt(NAK)</text>
+    <text x="270" y="592">udt_send(sndpkt)</text>
+
+    <text x="270" y="735">rdt_rcv(rcvpkt) &amp;&amp; notcorrupt(rcvpkt)</text>
+    <text x="270" y="766">extract(rcvpkt,data)</text>
+    <text x="270" y="787">deliver_data(data)</text>
+    <text x="270" y="808">sndpkt=make_pkt(ACK)</text>
+    <text x="270" y="829">udt_send(sndpkt)</text>
+  </g>
+  <g fill="#8b949e" font-weight="bold" text-anchor="middle">
+    <text x="190" y="468">a. rdt2.0: 傳送端</text>
+    <text x="190" y="858">b. rdt2.0: 接收端</text>
+  </g>
+</svg>
