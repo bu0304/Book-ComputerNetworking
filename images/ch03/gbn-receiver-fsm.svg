@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 790 498" width="790" height="498" font-family="sans-serif" font-size="15">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#8b949e"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#1f9cf0"/></marker>
+  </defs>
+  <!-- 初始狀態 -->
+  <line x1="60" y1="350" x2="398" y2="350" stroke="#8b949e" stroke-width="2" stroke-dasharray="7,5" marker-end="url(#a)"/>
+  <!-- 狀態 -->
+  <g fill="#d0d7de" stroke="#57606a" stroke-width="1.5">
+    <circle cx="470" cy="350" r="70"/>
+  </g>
+  <g fill="#24292f" text-anchor="middle">
+    <text x="470" y="355">等待</text>
+  </g>
+  <!-- 狀態轉移 -->
+  <g fill="none" stroke="#1f9cf0" stroke-width="2.5">
+    <path d="M431.9,291.3 A46,46 0 1 1 508.7,290.5" marker-end="url(#b)"/>
+    <path d="M528.7,311.9 A46,46 0 1 1 529.5,388.7" marker-end="url(#b)"/>
+  </g>
+  <!-- 事件（線上）與動作（線下） -->
+  <g stroke="#8b949e" stroke-width="1.5">
+    <line x1="58" y1="386" x2="317.75" y2="386"/>
+    <line x1="378" y1="92" x2="745" y2="92"/>
+    <line x1="616" y1="350" x2="752" y2="350"/>
+  </g>
+  <g fill="#8b949e" font-family="Consolas, monospace">
+    <text x="187.875" y="377" text-anchor="middle">Λ</text>
+    <text x="60" y="407">expectedseqnum=1</text>
+    <text x="60" y="428">sndpkt=make_pkt(0,ACK,checksum)</text>
+    <text x="380" y="40">rdt_rcv(rcvpkt)</text>
+    <text x="396.5" y="61">&amp;&amp; notcorrupt(rcvpkt)</text>
+    <text x="396.5" y="82">&amp;&amp; hasseqnum(rcvpkt,expectedseqnum)</text>
+    <text x="380" y="113">extract(rcvpkt,data)</text>
+    <text x="380" y="134">deliver_data(data)</text>
+    <text x="380" y="155">sndpkt=make_pkt(expectedseqnum,ACK,checksum)</text>
+    <text x="380" y="176">udt_send(sndpkt)</text>
+    <text x="380" y="197">expectedseqnum++</text>
+    <text x="618" y="340">預設</text>
+    <text x="618" y="371">udt_send(sndpkt)</text>
+  </g>
+  <text x="470" y="471" text-anchor="middle" fill="#8b949e" font-weight="bold">GBN: 接收端</text>
+</svg>

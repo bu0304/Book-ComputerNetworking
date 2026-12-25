@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 1240" width="930" height="1240" font-family="sans-serif" font-size="15">
+  <defs><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#8b949e"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#1f9cf0"/></marker></defs>
+  <g transform="translate(-30,0)">
+    <text x="165" y="30" text-anchor="middle" fill="#8b949e" font-weight="bold">傳送端</text>
+    <text x="345" y="30" text-anchor="middle" fill="#8b949e" font-weight="bold">接收端</text>
+    <line x1="165" y1="48" x2="165" y2="560" stroke="#8b949e" stroke-width="2" stroke-dasharray="2,5" marker-end="url(#g)"/>
+    <line x1="345" y1="48" x2="345" y2="560" stroke="#8b949e" stroke-width="2" stroke-dasharray="2,5" marker-end="url(#g)"/>
+    <text x="255" y="596" text-anchor="middle" fill="#8b949e" font-weight="bold">a. 在沒有發生資料遺失時的操作</text>
+    <text x="138" y="75" text-anchor="end" fill="#8b949e">送出封包 0</text>
+    <line x1="169" y1="70" x2="340" y2="112" stroke="#1f9cf0" stroke-width="2.5" marker-end="url(#b)"/>
+    <text transform="translate(218.6,82.2) rotate(13.8)" y="-6" text-anchor="middle" fill="#8b949e" font-size="13">封包 0</text>
+    <text x="360" y="115" text-anchor="start" fill="#8b949e">收到封包 0</text>
+    <text x="360" y="136" text-anchor="start" fill="#8b949e">送出 ACK 0</text>
+    <line x1="341" y1="126" x2="170" y2="168" stroke="#8b949e" stroke-width="2.5" marker-end="url(#g)"/>
+    <text transform="translate(291.4,138.2) rotate(-13.8)" y="-6" text-anchor="middle" fill="#8b949e" font-size="13">ACK 0</text>
+    <text x="138" y="171" text-anchor="end" fill="#8b949e">收到 ACK 0</text>
+    <text x="138" y="192" text-anchor="end" fill="#8b949e">送出封包 1</text>
+    <line x1="169" y1="182" x2="340" y2="224" stroke="#1f9cf0" stroke-width="2.5" marker-end="url(#b)"/>
+    <text transform="translate(218.6,194.2) rotate(13.8)" y="-6" text-anchor="middle" fill="#8b949e" font-size="13">封包 1</text>
+    <text x="360" y="227" text-anchor="start" fill="#8b949e">收到封包 1</text>
+    <text x="360" y="248" text-anchor="start" fill="#8b949e">送出 ACK 1</text>
+    <line x1="341" y1="238" x2="170" y2="280" stroke="#8b949e" stroke-width="2.5" marker-end="url(#g)"/>
+    <text transform="translate(291.4,250.2) rotate(-13.8)" y="-6" text-anchor="middle" fill="#8b949e" font-size="13">ACK 1</text>
+    <text x="138" y="283" text-anchor="end" fill="#8b949e">收到 ACK 1</text>
+    <text x="138" y="304" text-anchor="end" fill="#8b949e">送出封包 0</text>
+    <line x1="169" y1="294" x2="340" y2="336" stroke="#1f9cf0" stroke-width="2.5" marker-end="url(#b)"/>
+    <text transform="translate(218.6,306.2) rotate(13.8)" y="-6" text-anchor="middle" fill="#8b949e" font-size="13">封包 0</text>
+    <text x="360" y="339" text-anchor="start" fill="#8b949e">收到封包 0</text>
+    <text x="360" y="360" text-anchor="start" fill="#8b949e">送出 ACK 0</text>
+    <line x1="341" y1="350" x2="170" y2="392" stroke="#8b949e" stroke-width="2.5" marker-end="url(#g)"/>
+    <text transform="translate(291.4,362.2) rotate(-13.8)" y="-6" text-anchor="middle" fill="#8b949e" font-size="13">ACK 0</text>
+  </g>
+  <g transform="translate(440,0)">
+    <text x="165" y="30" text-anchor="middle" fill="#8b949e" font-weight="bold">傳送端</text>
+    <text x="345" y="30" text-anchor="middle" fill="#8b949e" font-weight="bold">接收端</text>
+    <line x1="165" y1="48" x2="165" y2="560" stroke="#8b949e" stroke-width="2" stroke-dasharray="2,5" marker-end="url(#g)"/>
+    <line x1="345" y1="48" x2="345" y2="560" stroke="#8b949e" stroke-width="2" stroke-dasharray="2,5" marker-end="url(#g)"/>
+    <text x="255" y="596" text-anchor="middle" fill="#8b949e" font-weight="bold">b. 封包遺失</text>
+    <text x="138" y="75" text-anchor="end" fill="#8b949e">送出封包 0</text>
+    <line x1="169" y1="70" x2="340" y2="112" stroke="#1f9cf0" stroke-width="2.5" marker-end="url(#b)"/>
+    <text transform="translate(218.6,82.2) rotate(13.8)" y="-6" text-anchor="middle" fill="#8b949e" font-size="13">封包 0</text>
+    <text x="360" y="115" text-anchor="start" fill="#8b949e">收到封包 0</text>
+    <text x="360" y="136" text-anchor="start" fill="#8b949e">送出 ACK 0</text>
+    <line x1="341" y1="126" x2="170" y2="168" stroke="#8b949e" stroke-width="2.5" marker-end="url(#g)"/>
+    <text transform="translate(291.4,138.2) rotate(-13.8)" y="-6" text-anchor="middle" fill="#8b949e" font-size="13">ACK 0</text>
+    <text x="138" y="171" text-anchor="end" fill="#8b949e">收到 ACK 0</text>
+    <text x="138" y="192" text-anchor="end" fill="#8b949e">送出封包 1</text>
+    <line x1="169" y1="182" x2="254.5" y2="203" stroke="#1f9cf0" stroke-width="2.5"/>
+    <text transform="translate(218.6,194.2) rotate(13.8)" y="-6" text-anchor="middle" fill="#8b949e" font-size="13">封包 1</text>
+    <text x="259.5" y="209" fill="#8b949e" font-size="13">X (遺失)</text>
+    <path d="M158,182 H147 V320 H158" fill="none" stroke="#8b949e" stroke-width="1.5"/>
+    <text x="138" y="304" text-anchor="end" fill="#8b949e">逾時重新</text>
+    <text x="138" y="325" text-anchor="end" fill="#8b949e">送出封包 1</text>
+    <line x1="169" y1="320" x2="340" y2="362" stroke="#1f9cf0" stroke-width="2.5" marker-end="url(#b)"/>
+    <text transform="translate(218.6,332.2) rotate(13.8)" y="-6" text-anchor="middle" fill="#8b949e" font-size="13">封包 1</text>
+    <text x="360" y="365" text-anchor="start" fill="#8b949e">收到封包 1</text>
+    <text x="360" y="386" text-anchor="start" fill="#8b949e">送出 ACK 1</text>
+    <line x1="341" y1="376" x2="170" y2="418" stroke="#8b949e" stroke-width="2.5" marker-end="url(#g)"/>
+    <text transform="translate(291.4,388.2) rotate(-13.8)" y="-6" text-anchor="middle" fill="#8b949e" font-size="13">ACK 1</text>
+    <text x="138" y="421" text-anchor="end" fill="#8b949e">收到 ACK 1</text>
+    <text x="138" y="442" text-anchor="end" fill="#8b949e">送出封包 0</text>
+    <line x1="169" y1="432" x2="340" y2="474" stroke="#1f9cf0" stroke-width="2.5" marker-end="url(#b)"/>
+    <text transform="translate(218.6,444.2) rotate(13.8)" y="-6" text-anchor="middle" fill="#8b949e" font-size="13">封包 0</text>
+    <text x="360" y="477" text-anchor="start" fill="#8b949e">收到封包 0</text>
+    <text x="360" y="498" text-anchor="start" fill="#8b949e">送出 ACK 0</text>
+    <line x1="341" y1="488" x2="170" y2="530" stroke="#8b949e" stroke-width="2.5" marker-end="url(#g)"/>
+    <text transform="translate(291.4,500.2) rotate(-13.8)" y="-6" text-anchor="middle" fill="#8b949e" font-size="13">ACK 0</text>
+  </g>
+  <g transform="translate(-30,620)">
+    <text x="165" y="30" text-anchor="middle" fill="#8b949e" font-weight="bold">傳送端</text>
+    <text x="345" y="30" text-anchor="middle" fill="#8b949e" font-weight="bold">接收端</text>
+    <line x1="165" y1="48" x2="165" y2="560" stroke="#8b949e" stroke-width="2" stroke-dasharray="2,5" marker-end="url(#g)"/>
+    <line x1="345" y1="48" x2="345" y2="560" stroke="#8b949e" stroke-width="2" stroke-dasharray="2,5" marker-end="url(#g)"/>
+    <text x="255" y="596" text-anchor="middle" fill="#8b949e" font-weight="bold">c. 遺失 ACK</text>
+    <text x="138" y="75" text-anchor="end" fill="#8b949e">送出封包 0</text>
+    <line x1="169" y1="70" x2="340" y2="112" stroke="#1f9cf0" stroke-width="2.5" marker-end="url(#b)"/>
+    <text transform="translate(218.6,82.2) rotate(13.8)" y="-6" text-anchor="middle" fill="#8b949e" font-size="13">封包 0</text>
+    <text x="360" y="115" text-anchor="start" fill="#8b949e">收到封包 0</text>
+    <text x="360" y="136" text-anchor="start" fill="#8b949e">送出 ACK 0</text>
+    <line x1="341" y1="126" x2="170" y2="168" stroke="#8b949e" stroke-width="2.5" marker-end="url(#g)"/>
+    <text transform="translate(291.4,138.2) rotate(-13.8)" y="-6" text-anchor="middle" fill="#8b949e" font-size="13">ACK 0</text>
+    <text x="138" y="171" text-anchor="end" fill="#8b949e">收到 ACK 0</text>
+    <text x="138" y="192" text-anchor="end" fill="#8b949e">送出封包 1</text>
+    <line x1="169" y1="182" x2="340" y2="224" stroke="#1f9cf0" stroke-width="2.5" marker-end="url(#b)"/>
+    <text transform="translate(218.6,194.2) rotate(13.8)" y="-6" text-anchor="middle" fill="#8b949e" font-size="13">封包 1</text>
+    <text x="360" y="227" text-anchor="start" fill="#8b949e">收到封包 1</text>
+    <text x="360" y="248" text-anchor="start" fill="#8b949e">送出 ACK 1</text>
+    <line x1="341" y1="238" x2="255.5" y2="259" stroke="#8b949e" stroke-width="2.5"/>
+    <text transform="translate(291.4,250.2) rotate(-13.8)" y="-6" text-anchor="middle" fill="#8b949e" font-size="13">ACK 1</text>
+    <text x="250.5" y="265" text-anchor="end" fill="#8b949e" font-size="13">(遺失) X</text>
+    <path d="M158,182 H147 V320 H158" fill="none" stroke="#8b949e" stroke-width="1.5"/>
+    <text x="138" y="304" text-anchor="end" fill="#8b949e">逾時重新</text>
+    <text x="138" y="325" text-anchor="end" fill="#8b949e">送出封包 1</text>
+    <line x1="169" y1="320" x2="340" y2="362" stroke="#1f9cf0" stroke-width="2.5" marker-end="url(#b)"/>
+    <text transform="translate(218.6,332.2) rotate(13.8)" y="-6" text-anchor="middle" fill="#8b949e" font-size="13">封包 1</text>
+    <text x="360" y="365" text-anchor="start" fill="#8b949e">收到封包 1</text>
+    <text x="360" y="386" text-anchor="start" fill="#8b949e">(偵測重複)</text>
+    <text x="360" y="407" text-anchor="start" fill="#8b949e">送出 ACK 1</text>
+    <line x1="341" y1="388" x2="170" y2="430" stroke="#8b949e" stroke-width="2.5" marker-end="url(#g)"/>
+    <text transform="translate(291.4,400.2) rotate(-13.8)" y="-6" text-anchor="middle" fill="#8b949e" font-size="13">ACK 1</text>
+    <text x="138" y="433" text-anchor="end" fill="#8b949e">收到 ACK 1</text>
+    <text x="138" y="454" text-anchor="end" fill="#8b949e">送出封包 0</text>
+    <line x1="169" y1="444" x2="340" y2="486" stroke="#1f9cf0" stroke-width="2.5" marker-end="url(#b)"/>
+    <text transform="translate(218.6,456.2) rotate(13.8)" y="-6" text-anchor="middle" fill="#8b949e" font-size="13">封包 0</text>
+    <text x="360" y="489" text-anchor="start" fill="#8b949e">收到封包 0</text>
+    <text x="360" y="510" text-anchor="start" fill="#8b949e">送出 ACK 0</text>
+    <line x1="341" y1="500" x2="170" y2="542" stroke="#8b949e" stroke-width="2.5" marker-end="url(#g)"/>
+    <text transform="translate(291.4,512.2) rotate(-13.8)" y="-6" text-anchor="middle" fill="#8b949e" font-size="13">ACK 0</text>
+  </g>
+  <g transform="translate(440,620)">
+    <text x="165" y="30" text-anchor="middle" fill="#8b949e" font-weight="bold">傳送端</text>
+    <text x="345" y="30" text-anchor="middle" fill="#8b949e" font-weight="bold">接收端</text>
+    <line x1="165" y1="48" x2="165" y2="560" stroke="#8b949e" stroke-width="2" stroke-dasharray="2,5" marker-end="url(#g)"/>
+    <line x1="345" y1="48" x2="345" y2="560" stroke="#8b949e" stroke-width="2" stroke-dasharray="2,5" marker-end="url(#g)"/>
+    <text x="255" y="596" text-anchor="middle" fill="#8b949e" font-weight="bold">d. 過早發生逾時</text>
+    <text x="138" y="75" text-anchor="end" fill="#8b949e">送出封包 0</text>
+    <line x1="169" y1="70" x2="340" y2="112" stroke="#1f9cf0" stroke-width="2.5" marker-end="url(#b)"/>
+    <text transform="translate(218.6,82.2) rotate(13.8)" y="-6" text-anchor="middle" fill="#8b949e" font-size="13">封包 0</text>
+    <text x="360" y="115" text-anchor="start" fill="#8b949e">收到封包 0</text>
+    <text x="360" y="136" text-anchor="start" fill="#8b949e">送出 ACK 0</text>
+    <line x1="341" y1="126" x2="170" y2="168" stroke="#8b949e" stroke-width="2.5" marker-end="url(#g)"/>
+    <text transform="translate(291.4,138.2) rotate(-13.8)" y="-6" text-anchor="middle" fill="#8b949e" font-size="13">ACK 0</text>
+    <text x="138" y="171" text-anchor="end" fill="#8b949e">收到 ACK 0</text>
+    <text x="138" y="192" text-anchor="end" fill="#8b949e">送出封包 1</text>
+    <line x1="169" y1="182" x2="340" y2="224" stroke="#1f9cf0" stroke-width="2.5" marker-end="url(#b)"/>
+    <text transform="translate(218.6,194.2) rotate(13.8)" y="-6" text-anchor="middle" fill="#8b949e" font-size="13">封包 1</text>
+    <text x="360" y="227" text-anchor="start" fill="#8b949e">收到封包 1</text>
+    <text x="360" y="248" text-anchor="start" fill="#8b949e">送出 ACK 1</text>
+    <line x1="341" y1="238" x2="170" y2="310" stroke="#8b949e" stroke-width="2.5" marker-end="url(#g)"/>
+    <text transform="translate(291.4,258.9) rotate(-22.8)" y="-6" text-anchor="middle" fill="#8b949e" font-size="13">ACK 1</text>
+    <path d="M158,182 H147 V252 H158" fill="none" stroke="#8b949e" stroke-width="1.5"/>
+    <text x="138" y="236" text-anchor="end" fill="#8b949e">逾時重新</text>
+    <text x="138" y="257" text-anchor="end" fill="#8b949e">送出封包 1</text>
+    <line x1="169" y1="252" x2="340" y2="294" stroke="#1f9cf0" stroke-width="2.5" marker-end="url(#b)"/>
+    <text transform="translate(218.6,264.2) rotate(13.8)" y="-6" text-anchor="middle" fill="#8b949e" font-size="13">封包 1</text>
+    <text x="360" y="297" text-anchor="start" fill="#8b949e">收到封包 1</text>
+    <text x="360" y="318" text-anchor="start" fill="#8b949e">(偵測重複)</text>
+    <text x="360" y="339" text-anchor="start" fill="#8b949e">送出 ACK 1</text>
+    <line x1="341" y1="322" x2="170" y2="394" stroke="#8b949e" stroke-width="2.5" marker-end="url(#g)"/>
+    <text transform="translate(291.4,342.9) rotate(-22.8)" y="-6" text-anchor="middle" fill="#8b949e" font-size="13">ACK 1</text>
+    <text x="138" y="313" text-anchor="end" fill="#8b949e">收到 ACK 1</text>
+    <text x="138" y="334" text-anchor="end" fill="#8b949e">送出封包 0</text>
+    <line x1="169" y1="324" x2="340" y2="366" stroke="#1f9cf0" stroke-width="2.5" marker-end="url(#b)"/>
+    <text transform="translate(218.6,336.2) rotate(13.8)" y="-6" text-anchor="middle" fill="#8b949e" font-size="13">封包 0</text>
+    <text x="360" y="369" text-anchor="start" fill="#8b949e">收到封包 0</text>
+    <text x="360" y="390" text-anchor="start" fill="#8b949e">送出 ACK 0</text>
+    <line x1="341" y1="384" x2="170" y2="456" stroke="#8b949e" stroke-width="2.5" marker-end="url(#g)"/>
+    <text transform="translate(291.4,404.9) rotate(-22.8)" y="-6" text-anchor="middle" fill="#8b949e" font-size="13">ACK 0</text>
+    <text x="138" y="397" text-anchor="end" fill="#8b949e">收到 ACK 1</text>
+    <text x="138" y="418" text-anchor="end" fill="#8b949e">什麼也不做</text>
+  </g>
+</svg>
