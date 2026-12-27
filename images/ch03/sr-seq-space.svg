@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 490" width="1080" height="490" font-family="sans-serif" font-size="15">
+  <!-- 傳送端 -->
+  <rect x="40" y="50" width="18" height="60" fill="#57606a" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="64" y="50" width="18" height="60" fill="#57606a" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="88" y="50" width="18" height="60" fill="#57606a" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="112" y="50" width="18" height="60" fill="#57606a" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="136" y="50" width="18" height="60" fill="#57606a" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="160" y="50" width="18" height="60" fill="#57606a" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="184" y="50" width="18" height="60" fill="#f0883e" stroke="#bc5a12" stroke-width="1.5"/>
+  <rect x="208" y="50" width="18" height="60" fill="#f0883e" stroke="#bc5a12" stroke-width="1.5"/>
+  <rect x="232" y="50" width="18" height="60" fill="#57606a" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="256" y="50" width="18" height="60" fill="#57606a" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="280" y="50" width="18" height="60" fill="#f0883e" stroke="#bc5a12" stroke-width="1.5"/>
+  <rect x="304" y="50" width="18" height="60" fill="#57606a" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="328" y="50" width="18" height="60" fill="#57606a" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="352" y="50" width="18" height="60" fill="#f0883e" stroke="#bc5a12" stroke-width="1.5"/>
+  <rect x="376" y="50" width="18" height="60" fill="#1f9cf0" stroke="#3b6ea8" stroke-width="1.5"/>
+  <rect x="400" y="50" width="18" height="60" fill="#1f9cf0" stroke="#3b6ea8" stroke-width="1.5"/>
+  <rect x="424" y="50" width="18" height="60" fill="#1f9cf0" stroke="#3b6ea8" stroke-width="1.5"/>
+  <rect x="448" y="50" width="18" height="60" fill="#1f9cf0" stroke="#3b6ea8" stroke-width="1.5"/>
+  <rect x="472" y="50" width="18" height="60" fill="#1f9cf0" stroke="#3b6ea8" stroke-width="1.5"/>
+  <rect x="496" y="50" width="18" height="60" fill="#1f9cf0" stroke="#3b6ea8" stroke-width="1.5"/>
+  <rect x="520" y="50" width="18" height="60" fill="none" stroke="#8b949e" stroke-width="1.5"/>
+  <rect x="544" y="50" width="18" height="60" fill="none" stroke="#8b949e" stroke-width="1.5"/>
+  <rect x="568" y="50" width="18" height="60" fill="none" stroke="#8b949e" stroke-width="1.5"/>
+  <rect x="592" y="50" width="18" height="60" fill="none" stroke="#8b949e" stroke-width="1.5"/>
+  <rect x="616" y="50" width="18" height="60" fill="none" stroke="#8b949e" stroke-width="1.5"/>
+  <rect x="640" y="50" width="18" height="60" fill="none" stroke="#8b949e" stroke-width="1.5"/>
+  <rect x="664" y="50" width="18" height="60" fill="none" stroke="#8b949e" stroke-width="1.5"/>
+  <text x="193" y="26" text-anchor="middle" fill="#8b949e" font-family="Consolas, monospace">send_base</text>
+  <line x1="193" y1="33" x2="193" y2="47" stroke="#8b949e" stroke-width="1.5"/>
+  <text x="385" y="26" text-anchor="middle" fill="#8b949e" font-family="Consolas, monospace">nextseqnum</text>
+  <line x1="385" y1="33" x2="385" y2="47" stroke="#8b949e" stroke-width="1.5"/>
+  <line x1="179" y1="33" x2="207" y2="33" stroke="#8b949e" stroke-width="1.5"/>
+  <path d="M184,118 V130 H514 V118 M349,130 V138" fill="none" stroke="#8b949e" stroke-width="1.5"/>
+  <text x="349" y="157" text-anchor="middle" fill="#8b949e">窗格大小 <tspan font-style="italic">N</tspan></text>
+  <text x="40" y="215" fill="#8b949e">a. 傳送端對於序號的觀點</text>
+  <text x="730" y="32" fill="#8b949e">圖例：</text>
+  <rect x="730" y="50" width="11" height="40" fill="#57606a" stroke="#57606a" stroke-width="1.5"/>
+  <text x="749" y="73" fill="#8b949e"><tspan x="749" dy="0">已收到確認</tspan></text>
+  <rect x="945" y="50" width="11" height="40" fill="#1f9cf0" stroke="#3b6ea8" stroke-width="1.5"/>
+  <text x="964" y="64" fill="#8b949e"><tspan x="964" dy="0">可使用，</tspan><tspan x="964" dy="19">尚未傳送</tspan></text>
+  <rect x="730" y="112" width="11" height="40" fill="#f0883e" stroke="#bc5a12" stroke-width="1.5"/>
+  <text x="749" y="126" fill="#8b949e"><tspan x="749" dy="0">已傳送，尚未</tspan><tspan x="749" dy="19">收到確認</tspan></text>
+  <rect x="945" y="112" width="11" height="40" fill="none" stroke="#8b949e" stroke-width="1.5"/>
+  <text x="964" y="135" fill="#8b949e"><tspan x="964" dy="0">不可使用</tspan></text>
+  <!-- 接收端 -->
+  <rect x="64" y="300" width="18" height="60" fill="none" stroke="#8b949e" stroke-width="1.5"/>
+  <rect x="88" y="300" width="18" height="60" fill="none" stroke="#8b949e" stroke-width="1.5"/>
+  <rect x="112" y="300" width="18" height="60" fill="none" stroke="#8b949e" stroke-width="1.5"/>
+  <rect x="136" y="300" width="18" height="60" fill="none" stroke="#8b949e" stroke-width="1.5"/>
+  <rect x="160" y="300" width="18" height="60" fill="none" stroke="#8b949e" stroke-width="1.5"/>
+  <rect x="184" y="300" width="18" height="60" fill="none" stroke="#8b949e" stroke-width="1.5"/>
+  <rect x="208" y="300" width="18" height="60" fill="none" stroke="#8b949e" stroke-width="1.5"/>
+  <rect x="232" y="300" width="18" height="60" fill="none" stroke="#8b949e" stroke-width="1.5"/>
+  <rect x="256" y="300" width="18" height="60" fill="none" stroke="#8b949e" stroke-width="1.5"/>
+  <rect x="280" y="300" width="18" height="60" fill="#f0883e" stroke="#bc5a12" stroke-width="1.5"/>
+  <rect x="304" y="300" width="18" height="60" fill="#57606a" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="328" y="300" width="18" height="60" fill="#57606a" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="352" y="300" width="18" height="60" fill="#57606a" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="376" y="300" width="18" height="60" fill="#1f9cf0" stroke="#3b6ea8" stroke-width="1.5"/>
+  <rect x="400" y="300" width="18" height="60" fill="#1f9cf0" stroke="#3b6ea8" stroke-width="1.5"/>
+  <rect x="424" y="300" width="18" height="60" fill="#f0883e" stroke="#bc5a12" stroke-width="1.5"/>
+  <rect x="448" y="300" width="18" height="60" fill="#1f9cf0" stroke="#3b6ea8" stroke-width="1.5"/>
+  <rect x="472" y="300" width="18" height="60" fill="#1f9cf0" stroke="#3b6ea8" stroke-width="1.5"/>
+  <rect x="496" y="300" width="18" height="60" fill="#1f9cf0" stroke="#3b6ea8" stroke-width="1.5"/>
+  <rect x="520" y="300" width="18" height="60" fill="#f0883e" stroke="#bc5a12" stroke-width="1.5"/>
+  <rect x="544" y="300" width="18" height="60" fill="#1f9cf0" stroke="#3b6ea8" stroke-width="1.5"/>
+  <rect x="568" y="300" width="18" height="60" fill="#1f9cf0" stroke="#3b6ea8" stroke-width="1.5"/>
+  <rect x="592" y="300" width="18" height="60" fill="#1f9cf0" stroke="#3b6ea8" stroke-width="1.5"/>
+  <rect x="616" y="300" width="18" height="60" fill="none" stroke="#8b949e" stroke-width="1.5"/>
+  <rect x="640" y="300" width="18" height="60" fill="none" stroke="#8b949e" stroke-width="1.5"/>
+  <rect x="664" y="300" width="18" height="60" fill="none" stroke="#8b949e" stroke-width="1.5"/>
+  <line x1="289" y1="132" x2="289" y2="297" stroke="#8b949e" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <text x="273" y="274" text-anchor="end" fill="#8b949e" font-family="Consolas, monospace">rcv_base</text>
+  <line x1="275" y1="270" x2="286" y2="296" stroke="#8b949e" stroke-width="1.5"/>
+  <path d="M280,368 V380 H610 V368 M445,380 V388" fill="none" stroke="#8b949e" stroke-width="1.5"/>
+  <text x="445" y="407" text-anchor="middle" fill="#8b949e">窗格大小 <tspan font-style="italic">N</tspan></text>
+  <text x="40" y="465" fill="#8b949e">b. 接收端對於序號的觀點</text>
+  <text x="730" y="282" fill="#8b949e">圖例：</text>
+  <rect x="730" y="300" width="11" height="40" fill="#57606a" stroke="#57606a" stroke-width="1.5"/>
+  <text x="749" y="314" fill="#8b949e"><tspan x="749" dy="0">未依照順序 (buffered)</tspan><tspan x="749" dy="19">但已送出確認 ACK'd</tspan></text>
+  <rect x="945" y="300" width="11" height="40" fill="#1f9cf0" stroke="#3b6ea8" stroke-width="1.5"/>
+  <text x="964" y="314" fill="#8b949e"><tspan x="964" dy="0">可接受</tspan><tspan x="964" dy="19">(在窗格中)</tspan></text>
+  <rect x="730" y="362" width="11" height="40" fill="#f0883e" stroke="#bc5a12" stroke-width="1.5"/>
+  <text x="749" y="385" fill="#8b949e"><tspan x="749" dy="0">預期中，但尚未收到</tspan></text>
+  <rect x="945" y="362" width="11" height="40" fill="none" stroke="#8b949e" stroke-width="1.5"/>
+  <text x="964" y="385" fill="#8b949e"><tspan x="964" dy="0">不可使用</tspan></text>
+</svg>
