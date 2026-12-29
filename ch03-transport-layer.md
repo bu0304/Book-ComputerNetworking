@@ -15,6 +15,8 @@
 - [3.5 連線導向傳輸 : TCP](#35-連線導向傳輸--tcp)
   - [3.5.1 TCP 連線](#351-tcp-連線)
   - [3.5.2 TCP 區段的結構](#352-tcp-區段的結構)
+  - [3.5.3 來回時間的評估與逾時](#353-來回時間的評估與逾時)
+  - [3.5.4 可靠資料傳輸](#354-可靠資料傳輸)
 
 ## 3.1 導言與傳輸層服務
 
@@ -648,3 +650,117 @@ Telnet 案例研究
   - 客戶端的回覆:
     - Seq=43, ACK=80
     - 這個 TCP 區段沒有搭便車，因為客戶端暫時沒有要傳送的資料，這筆 TCP 區段只是一個確認訊息。即使沒有資料，TCP 區段還是需要序號，因此 Seq 是 43。
+
+<br>
+
+### 3.5.3 來回時間的評估與逾時
+
+估計來回時間
+
+- SampleRTT
+  - 送出區段(交給 IP)到收到該區段的確認訊息之間的時間。
+  - 大部分 TCP 實作不測量每一筆區段的 SampleRTT。在任一時刻，TCP 只在已傳輸未確認的區段中估計一筆 SampleRTT。
+- EstimatedRTT
+  - EstimatedRTT 是 SampleRTT 的加權平均值。公式:
+    - EstimatedRTT = (1 - α) * EstimatedRTT + α * SampleRTT
+  - α 的建議值是 0.125，因此公式變成:
+    - EstimatedRTT = 0.875 * EstimatedRTT + 0.125 * SampleRTT
+  - 根據這個公式，每當取得新的 SampleRTT 時，TCP 給予新樣本 1/8 的權重，其他所有的舊樣本共享 7/8 的權重。稀釋之後，新樣本顯然更有份量，新樣本也的確比較能夠反映目前網路的壅塞狀況。
+  - 統計學上稱為指數加權移動平均(exponential weighted moving average, EWMA)，因為一個 SampleRTT 的權重會隨著持續的更新而以指數比率減少。
+- DevRTT
+  - 用來量測 RTT 的變動程度。公式:
+    - DevRTT = (1 - β) * DevRTT + β * | SampleRTT - EstimatedRTT |
+  - DevRTT 是 SampleRTT 和 EstimatedRTT 差值的 EWMA，如果 SampleRTT 很少變動，DevRTT 就會很小。
+  - β 建議值 0.25。
+
+<br>
+
+逾時
+
+- TCP 的逾時重送要等多久?
+  - 一般要大於 EstimatedRTT，才不會造成不必要的重送，但如果太大，延遲會很長。
+  - 實際上會使用 EstimatedRTT 加上一個邊際值，假設 SampleRTT 變動很大，邊際值要跟著大，反之邊際值跟著小。
+- TCP 判定逾時重送的公式:
+  - TimeoutInterval = EstimatedRTT + 4 * DevRTT
+  - 初始的 TimeoutInterval 可以設定 1 秒，逾時發生時倍增這個值。接著一旦有區段被確認，而且 EstimatedRTT 被更新，就可以採用以上公式計算 TimeoutInterval。
+
+<br>
+
+### 3.5.4 可靠資料傳輸
+
+網路層(IP 服務)是不可靠的，IP 服務的特性:
+
+- 不保證 datagram 送達
+- 不保證 datagram 的送達順序
+- 不保證 datagram 的完整性
+- datagram 可能讓路由器緩衝區溢位
+
+<br>
+
+TCP 在 IP 服務的基礎上建立可靠的資料傳輸服務，採用的方法跟 3.4 節提及的許多原理有關。為了避免計時器的數量帶來的管理負擔，TCP 採用單一的計時器，來判定是否重送。
+
+<br>
+
+這是一個高度簡化的 TCP 傳送端:
+
+```txt
+NextSeqNum = InitialSeqNumber
+SendBase = InitialSeqNumber
+
+loop (forever) {
+  switch (event)
+
+    event: data received from application layer
+      create TCP segment with sequence number NextSeqNum
+      if (timer currently not running) start timer
+      pass TCP segment to IP
+      NextSeqNum = NextSeqNum + length (data)
+      break;
+
+    event: timer timeout
+      re-transmit not-yet-ack segment with smallest sequence number
+      start timer
+      break;
+
+    event: ACK received
+      if (ACK-value > SendBase) {
+        SendBase = ACK-value
+        if (there are any not-yet-ack segments) start timer
+      }
+      break;
+}
+```
+
+- 第一個事件是從上層收到資料
+  - 在建立區段時，會將序號放入其中，序號是該區段第一個位元組的串流編號。
+  - 如果計時器尚未被其他區段使用，則會啟動計時器。計時器計的是最舊未經確認區段。計時器的逾時間隔 TimeoutInterval 是由 EstimatedRTT 和 DevRTT 計算出來的。
+- 第二個事件是逾時
+  - TCP 會重送造成逾時的那個區段，接著重啟計時器。
+- 第三個事件是收到 ACK
+  - TCP 會比對 ACK-value 和 SendBase，SendBase 是傳送端認定的最舊未經確認的位元組序號，由於 TCP 採取累積式確認，因此當 ACK-value 大於 SendBase，則表示 ACK-value 以前的位元組序號都得到確認。
+  - 如果還有其他未確認的區段，重啟計時器。
+
+<br>
+
+倍增逾時間隔
+
+- 大多數 TCP 實作都會採用這項修訂，大意是如果發生逾時事件而需要重送，就將 TimeoutInterval 翻倍，但如果是因為其他兩種事件(收到上層資料和收到 ACK) 重啟計時器，則按照 EstimatedRTT 和 DevRTT 的公式推導出來。
+- 這項修訂提供了有限的壅塞控制形式。計時器逾時最常見的原因是網路壅塞，例如路由器捨棄封包或它的佇列延遲，如果繼續發送封包，網路壅塞會更加嚴重。TCP 採取溫和的方式應對，就是將每次重送的時間間隔拉長。
+
+<br>
+
+快速重送
+
+- 透過逾時來觸發重送的其中一個問題是端到端延遲會很長。因此 TCP 傳送端會留意重複 ACK，在逾時事件發生之前，就偵測出封包遺失。
+- 接收端如何產生重複 ACK:
+  - 當接收端收到比預期序號還大的區段時
+    - 這表示資料串流產生了空隙，也就是區段遺失，因此接收端會立即送出重複 ACK。
+    - 由於傳送端通常會同時傳送大量區段，所以如果有個區段遺失，重複 ACK 就會接踵而來，當 TCP 傳送端看到原本的 ACK 加上三份相同序號的重複 ACK (共四份)，就知道封包遺失，這時就會執行快速重送 (fast retransmit)。在計時器到點之前，就重送封包，減少延遲時間。
+
+<br>
+
+回溯 N (Go-Back-N, GBN) 還是選擇性重複(Selective Repeat, SR)?
+
+- GBN 傳送端的計時器只有一個，計的是最舊的未確認封包，發生逾時事件時，會重送所有未確認的封包。TCP 的計時器也只有一個，同樣只關注窗格中的 base 和 nextSeqNum。
+- SR 傳送端的計時器是每個封包一個，發生逾時事件時，重送該封包。TCP 也有類似的緩衝區，不重送已經確認過的封包。
+- TCP 錯誤回復機制就像 GBN 和 SR 協定的混合體。
